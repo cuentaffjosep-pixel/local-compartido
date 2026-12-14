@@ -4,71 +4,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Local compartido</title>
+<meta name="theme-color" content="#171536">
+<title>FIGUNAUTA</title>
+
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#211e43;background:#f5f4fc;
+  font-synthesis:none;text-rendering:optimizeLegibility;
+  --navy:#171536;--purple:#7055e8;--purple2:#5940cb;
+  --cyan:#48cfe0;--yellow:#ffd166;--muted:#85829f;
+  --line:#e9e6f4;--soft:#f0edff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7fb;color:#172033}
+body{margin:0;background:#f5f4fc;color:#211e43}
+button{font:inherit}
 .shell{display:flex;min-height:100vh}
-.side{width:258px;flex:0 0 258px;background:#fff;border-right:1px solid #e8edf5;color:#172033;padding:30px 20px 22px;display:flex;flex-direction:column;gap:30px}
-.logo{font-size:20px;font-weight:850;letter-spacing:-.8px;color:#172033}
-.logo small{display:block;color:#8490a4;font-size:10px;font-weight:750;letter-spacing:1.8px;margin-top:7px}
-.nav{display:grid;gap:7px}
-.nav button{width:100%;background:transparent;color:#657187;text-align:left;padding:13px 14px;border-radius:11px;font-size:14px;font-weight:650;transition:.18s}
-.nav button.active,.nav button:hover{background:#eaf1ff;color:#2459c5}
-.sidefoot{margin-top:auto;color:#98a2b3;font-size:12px;line-height:1.7}
+.side{
+  width:258px;flex:0 0 258px;background:var(--navy);
+  color:white;padding:26px 19px 22px;display:flex;
+  flex-direction:column;gap:30px;
+}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo svg{width:48px;height:48px;flex-shrink:0}
+.logo-name{font-size:22px;font-weight:950;letter-spacing:-1px;color:white;line-height:1}
+.logo small{display:block;color:#a9a4d0;font-size:9px;font-weight:750;letter-spacing:2px;margin-top:6px}
+.loginbox .logo-name{color:var(--navy)}
+.loginbox .logo small{color:#8985a7}
+.nav{display:grid;gap:8px}
+.nav button{
+  width:100%;background:transparent;color:#c1bedb;text-align:left;
+  padding:13px 14px;border:0;border-radius:11px;font-size:14px;
+  font-weight:650;cursor:pointer;transition:.18s
+}
+.nav button.active,.nav button:hover{background:#302b61;color:white}
+.sidefoot{margin-top:auto;color:#8985b1;font-size:12px;line-height:1.7}
 .main{flex:1;min-width:0;padding:34px 42px;max-width:1600px;margin:0 auto;width:100%}
 .head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
-.head h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 0;font-weight:800}
-.muted{color:#8590a3}
-.card{background:#fff;border:1px solid #e7ecf3;border-radius:17px;padding:22px;box-shadow:0 4px 18px rgba(26,48,86,.035)}
+.head h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 0;font-weight:850;color:var(--navy)}
+.muted{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 22px rgba(42,31,100,.045)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:20px}
-.kicker{font-size:11px;color:#8590a3;font-weight:750;letter-spacing:.7px}
-.amount{font-size:29px;font-weight:850;margin-top:12px;letter-spacing:-1px;color:#172033}
+.kicker{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.7px}
+.amount{font-size:29px;font-weight:900;margin-top:12px;letter-spacing:-1px;color:var(--navy)}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
-.btn{background:#2861d7;color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;transition:.18s;box-shadow:0 3px 8px rgba(40,97,215,.12)}
-.btn:hover{background:#1f50b7;transform:translateY(-1px)}
-.btn.light{background:#eef2f8;color:#43516a;box-shadow:none}
-.btn.light:hover{background:#e3e9f2}
+.btn{
+  background:var(--purple);color:white;border:0;border-radius:11px;
+  padding:11px 16px;font-weight:750;cursor:pointer;transition:.18s;
+  box-shadow:0 3px 9px rgba(112,85,232,.17)
+}
+.btn:hover{background:var(--purple2);transform:translateY(-1px)}
+.btn.light{background:#efedfa;color:#514b77;box-shadow:none}
+.btn.light:hover{background:#e5e1f7}
 .btn.red{background:#fff0ef;color:#a52a24;box-shadow:none}
 .btn.green{background:#e8f7ef;color:#087343;box-shadow:none}
-.field{display:grid;gap:7px;margin:13px 0;font-size:13px;color:#526078}
-input,select,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px 13px;font:inherit;color:#172033;background:#fff;outline:none;transition:.15s}
-input:focus,select:focus,textarea:focus{border-color:#6e98ed;box-shadow:0 0 0 3px #2861d71a}
+.field{display:grid;gap:7px;margin:13px 0;font-size:13px;color:#514d6c}
+input,select,textarea{
+  width:100%;border:1px solid #dfdced;border-radius:11px;
+  padding:12px 13px;font:inherit;color:#211e43;background:#fff;outline:none;
+  transition:.15s;min-width:0
+}
+input:focus,select:focus,textarea:focus{border-color:#927cf0;box-shadow:0 0 0 3px #7055e81a}
 label{font-weight:650}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #edf0f5}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #efedf5}
 .row:last-child{border:0}
-.pill{font-size:11px;background:#edf2fb;color:#49628e;border-radius:30px;padding:6px 10px;font-weight:700}
+.pill{font-size:11px;background:#efedff;color:#5948a6;border-radius:30px;padding:6px 10px;font-weight:750}
 .hidden{display:none!important}
 .msg{font-size:13px;margin-top:10px}
 .error{color:#b42318}
 .ok{color:#087443}
-.login{max-width:410px;margin:10vh auto}
-.loginwrap{padding:20px;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#f5f7fb,#eaf1ff)}
+.loginwrap{
+  padding:20px;min-height:100vh;display:grid;place-items:center;
+  background:radial-gradient(circle at 15% 15%,#e8e3ff,transparent 35%),
+             radial-gradient(circle at 85% 85%,#dffaff,transparent 35%),#f5f4fc
+}
+.loginbox{max-width:430px;width:100%;margin:0 auto;padding:34px;border:1px solid #e6e2f3;border-radius:22px;box-shadow:0 18px 50px rgba(34,25,91,.1)}
+.loginbox .btn{width:100%;margin-top:10px}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f5;white-space:nowrap}
-th{color:#8590a3;font-weight:750;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #efedf5;white-space:nowrap}
+th{color:var(--muted);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
 .sectiontitle h2{margin:0;font-size:18px;letter-spacing:-.3px}
-.notice{background:#f2f6ff;border:1px solid #dfe9ff;color:#425779;padding:14px;border-radius:12px;font-size:13px}
-.loginbox{max-width:430px;width:100%;margin:0 auto;padding:34px;border:1px solid #e4eaf3;border-radius:20px;box-shadow:0 18px 50px rgba(34,64,112,.09)}
-.loginbox .logo{color:#172033}
-.loginbox .logo small{color:#8490a4}
-.loginbox .btn{width:100%;margin-top:10px}
-.total{font-size:21px;font-weight:850}
+.notice{background:#f3f1ff;border:1px solid #e4dfff;color:#51477f;padding:14px;border-radius:12px;font-size:13px}
+.total{font-size:21px;font-weight:900;color:var(--navy)}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:1050px){.main{padding:26px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:760px){.side{width:100%;flex:auto;padding:17px;gap:15px;border-right:0;border-bottom:1px solid #e8edf5}.shell{display:block}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.sidefoot{display:none}.main{padding:20px 16px}.head h1{font-size:23px}}
-@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:16px}.amount{font-size:23px}.head{align-items:flex-start}.formgrid{grid-template-columns:1fr}.loginbox{padding:24px}}
+.product-thumb{
+  width:48px;height:48px;object-fit:cover;border-radius:10px;
+  border:1px solid #e9e5f4;background:#f4f2fb;display:block
+}
+.product-thumb.large{width:100%;height:210px;border-radius:13px}
+.image-placeholder{
+  display:grid;place-items:center;background:#f1effb;color:#8a82b6;
+  border:1px dashed #d4cdec;border-radius:12px;font-size:12px;
+  min-height:90px;text-align:center;padding:12px
+}
+.image-upload{
+  border:1px dashed #b9addf;background:#f8f7ff;border-radius:14px;
+  padding:15px;margin:13px 0
+}
+.image-upload input{background:white}
+.image-preview{margin-top:12px;max-width:220px}
+.image-preview img{width:100%;max-height:180px;object-fit:contain;border-radius:12px;background:#eeeaf9}
+.image-help{font-size:11px;color:#85809e;margin-top:7px;line-height:1.5}
+.sale-preview{
+  border:1px solid #e8e4f3;border-radius:14px;padding:13px;
+  display:flex;gap:14px;align-items:center;margin:13px 0;
+  background:#faf9ff;min-height:100px
+}
+.sale-preview img{width:88px;height:88px;object-fit:cover;border-radius:11px;background:#efedf8}
+.sale-preview .placeholder{width:88px;height:88px;flex-shrink:0}
+.sale-preview-info{min-width:0}
+.sale-preview-info strong{display:block;font-size:15px;margin-bottom:5px}
+.sale-preview-info span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+@media(max-width:1050px){
+  .main{padding:26px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .side{width:100%;flex:auto;padding:16px;gap:15px;border-right:0;border-bottom:1px solid #302b61}
+  .shell{display:block}.side>.logo{margin-bottom:2px}
+  .nav{display:flex;overflow-x:auto;padding-bottom:3px}
+  .nav button{white-space:nowrap;width:auto;padding:11px 13px}
+  .sidefoot{display:none}.main{padding:20px 15px}
+  .head h1{font-size:23px}
+}
+@media(max-width:480px){
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:16px}.amount{font-size:22px}
+  .head{align-items:flex-start}.formgrid{grid-template-columns:1fr}
+  .loginbox{padding:24px}.logo-name{font-size:20px}
+  .sale-preview img,.sale-preview .placeholder{width:75px;height:75px}
+}
 </style>
 </head>
+
 <body>
+
+<!-- LOGO FIGUNAUTA -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="figunauta-logo" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="43" fill="#30275f"/>
+    <circle cx="50" cy="50" r="34" fill="none" stroke="#48cfe0" stroke-width="3" stroke-dasharray="5 5"/>
+    <ellipse cx="50" cy="51" rx="42" ry="15" transform="rotate(-27 50 51)" fill="none" stroke="#ffd166" stroke-width="4"/>
+    <path d="M50 20c-10 8-16 20-14 33l14 16 14-16c2-13-4-25-14-33z" fill="#7055e8" stroke="#fff" stroke-width="2.5"/>
+    <path d="M36 49l-10 11 12 2M64 49l10 11-12 2" fill="#48cfe0" stroke="#fff" stroke-width="2"/>
+    <circle cx="50" cy="43" r="9" fill="#48cfe0" stroke="#fff" stroke-width="2"/>
+    <circle cx="50" cy="43" r="4" fill="#171536"/>
+    <path d="M43 66l-3 9 10-5 10 5-3-9" fill="#ffd166" stroke="#fff" stroke-width="2"/>
+    <path d="M19 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffd166"/>
+    <circle cx="79" cy="24" r="3" fill="#48cfe0"/>
+    <circle cx="23" cy="78" r="2.5" fill="#fff"/>
+  </symbol>
+</svg>
 
 <div id="loginScreen" class="loginwrap">
   <div class="card loginbox">
-    <div class="logo">LOCAL COMPARTIDO<small>GESTIÓN DEL LOCAL</small></div>
+    <div class="logo">
+      <svg viewBox="0 0 100 100"><use href="#figunauta-logo"/></svg>
+      <div><div class="logo-name">FIGUNAUTA</div><small>UN UNIVERSO DE JUGUETES</small></div>
+    </div>
     <p class="muted">Ingresá con tu usuario y contraseña.</p>
     <form id="loginForm">
       <label class="field">Nombre de usuario<input id="username" autocomplete="username" required></label>
@@ -81,7 +177,10 @@ th{color:#8590a3;font-weight:750;font-size:11px;text-transform:uppercase;letter-
 
 <div id="appScreen" class="shell hidden">
   <aside class="side">
-    <div class="logo">LOCAL COMPARTIDO<small>GESTIÓN DEL LOCAL</small></div>
+    <div class="logo">
+      <svg viewBox="0 0 100 100"><use href="#figunauta-logo"/></svg>
+      <div><div class="logo-name">FIGUNAUTA</div><small>UN UNIVERSO DE JUGUETES</small></div>
+    </div>
     <div id="nav" class="nav">
       <button class="active" data-page="inicio">▦ &nbsp; Resumen</button>
       <button data-page="ventas">＋ &nbsp; Nueva venta</button>
@@ -151,8 +250,24 @@ th{color:#8590a3;font-weight:750;font-size:11px;text-transform:uppercase;letter-
                 <label class="field">Stock inicial<input id="prodStock" type="number" min="0" step="1" value="0" required></label>
                 <label class="field">Propietario<select id="prodOwner" required></select></label>
               </div>
+
+              <div class="image-upload">
+                <label class="field">
+                  Foto de referencia del producto
+                  <input id="prodImage" type="file" accept="image/jpeg,image/png,image/webp">
+                </label>
+                <div class="image-help">
+                  Podés elegir una foto desde la computadora, la galería o la cámara del celular.
+                  Formatos JPG, PNG o WEBP. Tamaño máximo: 5 MB.
+                </div>
+                <div id="imagePreview" class="image-preview hidden">
+                  <img id="imagePreviewImg" alt="Vista previa del producto">
+                  <button type="button" id="removeImage" class="btn light" style="margin-top:8px">Quitar foto</button>
+                </div>
+              </div>
+
               <div class="actions">
-                <button class="btn">Guardar</button>
+                <button id="saveProductBtn" class="btn">Guardar producto</button>
                 <button type="button" id="cancelProduct" class="btn light">Cancelar</button>
               </div>
               <div id="prodMsg" class="msg"></div>
@@ -168,6 +283,9 @@ th{color:#8590a3;font-weight:750;font-size:11px;text-transform:uppercase;letter-
             <h2 style="font-size:18px;margin-top:0">Cargar venta</h2>
             <form id="saleForm">
               <label class="field">Producto<select id="saleProduct" required></select></label>
+
+              <div id="saleProductPreview" class="sale-preview hidden"></div>
+
               <div class="formgrid">
                 <label class="field">Cantidad<input id="saleQty" type="number" min="1" step="1" value="1" required></label>
                 <label class="field">Descuento ($)<input id="saleDiscount" type="number" min="0" step=".01" value="0"></label>
@@ -227,7 +345,10 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const URL='https://edezufkqxarkniobqebj.supabase.co';
 const KEY='sb_publishable_l2SuEMIgAKtKtMXvi-bgEg_3CsTQc3J';
 const sb=createClient(URL,KEY);
+
 let user=null,profile=null,products=[],owners=[];
+let selectedProductImage=null;
+let previewObjectUrl=null;
 
 const $=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(Number(n||0));
@@ -236,6 +357,10 @@ const today=()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d
 function msg(id,s,ok=false){
   $(id).textContent=s;
   $(id).className='msg '+(ok?'ok':'error');
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 async function login(e){
@@ -259,14 +384,20 @@ async function boot(p){
   let {data:{user:u}}=await sb.auth.getUser();
   user=u;
   if(!user)throw Error('No se pudo validar la sesión');
+
   $('loginScreen').classList.add('hidden');
   $('appScreen').classList.remove('hidden');
   $('userPill').textContent=(p.nombre||p.username)+' · '+p.rol;
 
-  // Los vendedores no pueden solicitar retiros.
   $('withdrawRequestCard').classList.toggle('hidden',p.rol!=='propietario');
 
-  $('dateLabel').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  // Solo propietarios pueden crear productos y subir imágenes.
+  $('showProductForm').classList.toggle('hidden',p.rol!=='propietario');
+
+  $('dateLabel').textContent=new Date().toLocaleDateString('es-AR',{
+    weekday:'long',day:'numeric',month:'long',year:'numeric'
+  });
+
   if(p.debe_cambiar_password){
     $('forceBox').classList.remove('hidden');
     $('appContent').classList.add('hidden');
@@ -283,10 +414,13 @@ $('changeForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if($('newPass').value!==$('newPass2').value)return msg('changeMsg','Las contraseñas no coinciden.');
   if($('newPass').value.length<8)return msg('changeMsg','Usá al menos 8 caracteres.');
+
   let {error}=await sb.auth.updateUser({password:$('newPass').value});
   if(error)return msg('changeMsg',error.message);
+
   let up=await sb.from('perfiles').update({debe_cambiar_password:false}).eq('id',user.id);
   if(up.error)return msg('changeMsg','La contraseña cambió, pero no se pudo actualizar el perfil: '+up.error.message);
+
   profile.debe_cambiar_password=false;
   $('forceBox').classList.add('hidden');
   $('appContent').classList.remove('hidden');
@@ -302,7 +436,12 @@ $('nav').addEventListener('click',e=>{
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));
   document.querySelectorAll('#appContent>section').forEach(x=>x.classList.add('hidden'));
   $('page-'+b.dataset.page).classList.remove('hidden');
-  $('pageTitle').textContent=({inicio:'Resumen general',productos:'Productos',ventas:'Nueva venta',retiros:'Retiros'})[b.dataset.page];
+  $('pageTitle').textContent=({
+    inicio:'Resumen general',
+    productos:'Productos',
+    ventas:'Nueva venta',
+    retiros:'Retiros'
+  })[b.dataset.page];
 });
 
 async function loadAll(){
@@ -314,51 +453,210 @@ async function loadAll(){
 }
 
 async function loadOwners(){
-  let {data,error}=await sb.from('perfiles').select('id,nombre,username,rol').eq('rol','propietario');
+  let {data,error}=await sb.from('perfiles')
+    .select('id,nombre,username,rol').eq('rol','propietario');
   if(error)throw error;
   owners=data||[];
 
-  // El selector de propietario queda solamente en el alta de productos.
-  $('prodOwner').innerHTML=owners.map(o=>'<option value="'+o.id+'">'+esc(o.nombre)+'</option>').join('');
+  $('prodOwner').innerHTML=owners.map(o=>
+    '<option value="'+o.id+'">'+esc(o.nombre)+'</option>'
+  ).join('');
+}
 
-  // No se carga ningún selector para retiros.
-  // La identidad del socio se toma de la sesión autenticada.
+function ownerName(id){
+  return owners.find(o=>o.id===id)?.nombre||'Sin asignar';
+}
+
+/* COMPRESIÓN DE IMÁGENES
+   Reduce el peso de fotos tomadas con celulares antes de subirlas. */
+async function prepareImage(file){
+  if(!file)return null;
+
+  const allowed=['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type))throw Error('Elegí una imagen JPG, PNG o WEBP.');
+  if(file.size>5*1024*1024)throw Error('La imagen supera los 5 MB permitidos.');
+
+  const bitmap=await createImageBitmap(file);
+  const maxSide=1200;
+  const scale=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+  const width=Math.round(bitmap.width*scale);
+  const height=Math.round(bitmap.height*scale);
+
+  const canvas=document.createElement('canvas');
+  canvas.width=width;
+  canvas.height=height;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(bitmap,0,0,width,height);
+  bitmap.close();
+
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.82));
+  if(!blob)throw Error('No se pudo preparar la imagen.');
+
+  return new File([blob],'producto.webp',{type:'image/webp'});
+}
+
+function clearImagePreview(){
+  selectedProductImage=null;
+  if(previewObjectUrl){
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl=null;
+  }
+  $('prodImage').value='';
+  $('imagePreview').classList.add('hidden');
+  $('imagePreviewImg').removeAttribute('src');
+}
+
+$('prodImage').addEventListener('change',()=>{
+  const file=$('prodImage').files?.[0];
+  if(!file){
+    clearImagePreview();
+    return;
+  }
+
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+    clearImagePreview();
+    return msg('prodMsg','Elegí una imagen JPG, PNG o WEBP.');
+  }
+
+  if(file.size>5*1024*1024){
+    clearImagePreview();
+    return msg('prodMsg','La imagen supera los 5 MB permitidos.');
+  }
+
+  if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);
+  previewObjectUrl=URL.createObjectURL(file);
+  selectedProductImage=file;
+  $('imagePreviewImg').src=previewObjectUrl;
+  $('imagePreview').classList.remove('hidden');
+  msg('prodMsg','Foto seleccionada. Vas a poder verla en el catálogo y al vender.',true);
+});
+
+$('removeImage').onclick=clearImagePreview;
+
+/* SUBIDA DE FOTO A SUPABASE STORAGE */
+async function uploadProductImage(file){
+  if(!file)return null;
+
+  const prepared=await prepareImage(file);
+  const path=user.id+'/'+crypto.randomUUID()+'.webp';
+
+  const {error}=await sb.storage.from('productos').upload(path,prepared,{
+    cacheControl:'3600',
+    upsert:false,
+    contentType:'image/webp'
+  });
+
+  if(error)throw error;
+
+  const {data}=sb.storage.from('productos').getPublicUrl(path);
+  return data.publicUrl;
 }
 
 async function loadProducts(){
-  let {data,error}=await sb.from('productos').select('id,nombre,precio_venta,stock,propietario_id,activo').eq('activo',true).order('nombre');
+  let {data,error}=await sb.from('productos')
+    .select('id,nombre,precio_venta,stock,propietario_id,activo,imagen_url')
+    .eq('activo',true).order('nombre');
+
   if(error)throw error;
   products=data||[];
+
   $('productList').innerHTML=products.length
-    ?'<table><thead><tr><th>Producto</th><th>Propietario</th><th>Precio</th><th>Stock</th></tr></thead><tbody>'+
-      products.map(p=>'<tr><td>'+esc(p.nombre)+'</td><td>'+ownerName(p.propietario_id)+'</td><td>'+money(p.precio_venta)+'</td><td>'+p.stock+'</td></tr>').join('')+
+    ?'<table><thead><tr><th>Foto</th><th>Producto</th><th>Propietario</th><th>Precio</th><th>Stock</th></tr></thead><tbody>'+
+      products.map(p=>
+        '<tr><td>'+(p.imagen_url
+          ?'<img class="product-thumb" src="'+esc(p.imagen_url)+'" alt="'+esc(p.nombre)+'" loading="lazy">'
+          :'<div class="product-thumb image-placeholder">Sin foto</div>')+
+        '</td><td><b>'+esc(p.nombre)+'</b></td><td>'+esc(ownerName(p.propietario_id))+
+        '</td><td>'+money(p.precio_venta)+'</td><td>'+p.stock+'</td></tr>'
+      ).join('')+
       '</tbody></table>'
     :'<p class="muted">Todavía no hay productos cargados.</p>';
-  $('saleProduct').innerHTML=products.map(p=>'<option value="'+p.id+'">'+esc(p.nombre)+' · '+money(p.precio_venta)+' · stock '+p.stock+'</option>').join('');
+
+  $('saleProduct').innerHTML=products.map(p=>
+    '<option value="'+p.id+'">'+esc(p.nombre)+' · '+money(p.precio_venta)+' · stock '+p.stock+'</option>'
+  ).join('');
+
   calcSale();
+  updateSaleProductPreview();
 }
 
-function ownerName(id){return owners.find(o=>o.id===id)?.nombre||'Sin asignar'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
-$('showProductForm').onclick=()=>$('productFormBox').classList.toggle('hidden');
-$('cancelProduct').onclick=()=>$('productFormBox').classList.add('hidden');
+$('showProductForm').onclick=()=>{
+  $('productFormBox').classList.toggle('hidden');
+};
+$('cancelProduct').onclick=()=>{
+  $('productFormBox').classList.add('hidden');
+  $('productForm').reset();
+  clearImagePreview();
+  msg('prodMsg','');
+};
 
 $('productForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  let row={
-    nombre:$('prodName').value.trim(),
-    precio_venta:Number($('prodPrice').value),
-    stock:Number($('prodStock').value),
-    propietario_id:$('prodOwner').value
-  };
-  let {error}=await sb.from('productos').insert(row);
-  if(error)return msg('prodMsg',error.message);
-  msg('prodMsg','Producto guardado.',true);
-  e.target.reset();
-  $('productFormBox').classList.add('hidden');
-  await loadProducts();
+
+  if(profile.rol!=='propietario')
+    return msg('prodMsg','Solo los propietarios pueden cargar productos.');
+
+  const saveButton=$('saveProductBtn');
+  saveButton.disabled=true;
+  saveButton.textContent='Guardando…';
+
+  try{
+    let imageUrl=null;
+
+    if(selectedProductImage){
+      msg('prodMsg','Preparando y subiendo la foto…');
+      imageUrl=await uploadProductImage(selectedProductImage);
+    }
+
+    let row={
+      nombre:$('prodName').value.trim(),
+      precio_venta:Number($('prodPrice').value),
+      stock:Number($('prodStock').value),
+      propietario_id:$('prodOwner').value,
+      imagen_url:imageUrl
+    };
+
+    let {error}=await sb.from('productos').insert(row);
+    if(error)throw error;
+
+    msg('prodMsg','Producto guardado correctamente.',true);
+    $('productForm').reset();
+    clearImagePreview();
+    $('productFormBox').classList.add('hidden');
+    await loadProducts();
+
+  }catch(error){
+    msg('prodMsg','No se pudo guardar el producto: '+(error.message||error));
+  }finally{
+    saveButton.disabled=false;
+    saveButton.textContent='Guardar producto';
+  }
 });
+
+/* VISTA DE REFERENCIA AL ELEGIR UN PRODUCTO PARA VENDER */
+function updateSaleProductPreview(){
+  const p=products.find(x=>x.id===$('saleProduct').value);
+  const box=$('saleProductPreview');
+
+  if(!p){
+    box.classList.add('hidden');
+    box.innerHTML='';
+    return;
+  }
+
+  box.classList.remove('hidden');
+
+  box.innerHTML=
+    (p.imagen_url
+      ?'<img src="'+esc(p.imagen_url)+'" alt="'+esc(p.nombre)+'">'
+      :'<div class="placeholder image-placeholder">Sin foto<br>disponible</div>')+
+    '<div class="sale-preview-info">'+
+      '<strong>'+esc(p.nombre)+'</strong>'+
+      '<span>Precio: '+money(p.precio_venta)+'</span>'+
+      '<span>Stock disponible: '+p.stock+'</span>'+
+      '<span>Propietario: '+esc(ownerName(p.propietario_id))+'</span>'+
+    '</div>';
+}
 
 function calcSale(){
   let p=products.find(x=>x.id===$('saleProduct').value);
@@ -366,75 +664,123 @@ function calcSale(){
   let d=Number($('saleDiscount').value||0);
   $('saleTotal').textContent='Total: '+money(Math.max(0,(p?.precio_venta||0)*q-d));
 }
-$('saleProduct').onchange=calcSale;
+
+$('saleProduct').onchange=()=>{
+  calcSale();
+  updateSaleProductPreview();
+};
 $('saleQty').oninput=calcSale;
 $('saleDiscount').oninput=calcSale;
 
 $('saleForm').addEventListener('submit',async e=>{
   e.preventDefault();
+
   let p=products.find(x=>x.id===$('saleProduct').value);
   let q=Number($('saleQty').value);
   let discount=Number($('saleDiscount').value||0);
+
   if(!p)return msg('saleMsg','Primero cargá productos.');
   if(q<1||q>p.stock)return msg('saleMsg','Cantidad inválida o stock insuficiente.');
+
   let total=p.precio_venta*q-discount;
   let paid=$('salePaid').value===''?total:Number($('salePaid').value);
-  if(discount>p.precio_venta*q||paid<0)return msg('saleMsg','Revisá descuento e importe cobrado.');
-  let {data:vid,error}=await sb.rpc('registrar_venta',{
-    p_items:[{producto_id:p.id,cantidad:q}],
-    p_descuento:discount,
-    p_monto_cobrado:paid,
-    p_observaciones:$('saleNotes').value||null
-  });
-  if(error)return msg('saleMsg',error.message);
-  let {error:pe}=await sb.from('pagos_venta').insert({
-    venta_id:vid,
-    medio_pago:$('payMethod').value,
-    monto:paid,
-    estado_acreditacion:$('payMethod').value==='tarjeta'?'pendiente':'acreditado',
-    fecha_acreditacion:$('payMethod').value==='tarjeta'?null:new Date().toISOString()
-  });
-  if(pe)return msg('saleMsg','Venta registrada, pero falló el registro del medio de pago: '+pe.message);
-  msg('saleMsg','Venta registrada correctamente.',true);
-  e.target.reset();
-  $('saleQty').value=1;
-  $('saleDiscount').value=0;
-  await loadProducts();
-  await loadDashboard();
-  await loadSales();
+
+  if(discount>p.precio_venta*q||paid<0)
+    return msg('saleMsg','Revisá descuento e importe cobrado.');
+
+  const submit=e.target.querySelector('button[type="submit"],button:not([type])');
+  submit.disabled=true;
+  submit.textContent='Registrando…';
+
+  try{
+    let {data:vid,error}=await sb.rpc('registrar_venta',{
+      p_items:[{producto_id:p.id,cantidad:q}],
+      p_descuento:discount,
+      p_monto_cobrado:paid,
+      p_observaciones:$('saleNotes').value||null
+    });
+
+    if(error)throw error;
+
+    let {error:pe}=await sb.from('pagos_venta').insert({
+      venta_id:vid,
+      medio_pago:$('payMethod').value,
+      monto:paid,
+      estado_acreditacion:$('payMethod').value==='tarjeta'?'pendiente':'acreditado',
+      fecha_acreditacion:$('payMethod').value==='tarjeta'?null:new Date().toISOString()
+    });
+
+    if(pe)throw Error('Venta registrada, pero falló el registro del medio de pago: '+pe.message);
+
+    msg('saleMsg','Venta registrada correctamente.',true);
+    e.target.reset();
+    $('saleQty').value=1;
+    $('saleDiscount').value=0;
+
+    await loadProducts();
+    await loadDashboard();
+    await loadSales();
+
+  }catch(error){
+    msg('saleMsg',error.message||String(error));
+  }finally{
+    submit.disabled=false;
+    submit.textContent='Registrar venta';
+  }
 });
 
 async function loadDashboard(){
   let start=today();
-  let {data:vs,error}=await sb.from('ventas').select('id,fecha,monto_cobrar,monto_cobrado,vendedor_id').gte('fecha',start).order('fecha',{ascending:false});
+  let {data:vs,error}=await sb.from('ventas')
+    .select('id,fecha,monto_cobrar,monto_cobrado,vendedor_id')
+    .gte('fecha',start).order('fecha',{ascending:false});
+
   if(error)throw error;
+
   let ids=(vs||[]).map(v=>v.id);
   let details=[];
+
   if(ids.length){
-    let r=await sb.from('detalle_ventas').select('venta_id,propietario_producto_id,total_final_linea,total_linea').in('venta_id',ids);
+    let r=await sb.from('detalle_ventas')
+      .select('venta_id,propietario_producto_id,total_final_linea,total_linea')
+      .in('venta_id',ids);
     if(r.error)throw r.error;
     details=r.data||[];
   }
+
   let totals={};
   for(let d of details){
     let k=d.propietario_producto_id||'none';
     totals[k]=(totals[k]||0)+Number(d.total_final_linea??d.total_linea??0);
   }
+
   let sum=Object.values(totals).reduce((a,b)=>a+b,0);
   $('kToday').textContent=money(sum);
   $('kJose').textContent=money(totals[owners.find(o=>o.username==='JoseToys')?.id]||0);
   $('kFranco').textContent=money(totals[owners.find(o=>o.username==='FrancoArtesanal')?.id]||0);
-  $('ownerTotals').innerHTML=owners.map(o=>'<div class="row"><span>'+esc(o.nombre)+'</span><b>'+money(totals[o.id]||0)+'</b></div>').join('');
+
+  $('ownerTotals').innerHTML=owners.map(o=>
+    '<div class="row"><span>'+esc(o.nombre)+'</span><b>'+money(totals[o.id]||0)+'</b></div>'
+  ).join('');
+
   $('recentSales').innerHTML=vs?.length
-    ?vs.slice(0,7).map(v=>'<div class="row"><span>'+new Date(v.fecha).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'</span><b>'+money(v.monto_cobrar)+'</b></div>').join('')
+    ?vs.slice(0,7).map(v=>
+      '<div class="row"><span>'+new Date(v.fecha).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'</span><b>'+money(v.monto_cobrar)+'</b></div>'
+    ).join('')
     :'Todavía no hay ventas hoy.';
 }
 
 async function loadSales(){
-  let {data,error}=await sb.from('ventas').select('id,fecha,monto_cobrar,monto_cobrado').order('fecha',{ascending:false}).limit(10);
+  let {data,error}=await sb.from('ventas')
+    .select('id,fecha,monto_cobrar,monto_cobrado')
+    .order('fecha',{ascending:false}).limit(10);
+
   if(error)throw error;
+
   $('salesList').innerHTML=data?.length
-    ?data.map(v=>'<div class="row"><span>'+new Date(v.fecha).toLocaleString('es-AR')+'</span><b>'+money(v.monto_cobrar)+'</b></div>').join('')
+    ?data.map(v=>
+      '<div class="row"><span>'+new Date(v.fecha).toLocaleString('es-AR')+'</span><b>'+money(v.monto_cobrar)+'</b></div>'
+    ).join('')
     :'Sin ventas registradas.';
 }
 
@@ -451,8 +797,6 @@ $('withdrawForm').addEventListener('submit',async e=>{
   if(!Number.isFinite(amount)||amount<=0)
     return msg('withdrawMsg','Ingresá un monto válido.');
 
-  // IMPORTANTE: socio_id y solicitado_por se asignan al usuario autenticado.
-  // No existe ningún selector que permita elegir al otro socio.
   let {error}=await sb.from('solicitudes_retiro').insert({
     socio_id:user.id,
     solicitado_por:user.id,
@@ -468,34 +812,56 @@ $('withdrawForm').addEventListener('submit',async e=>{
 });
 
 async function loadWithdrawals(){
-  let {data,error}=await sb.from('solicitudes_retiro').select('id,socio_id,monto,estado,motivo,created_at').order('created_at',{ascending:false});
+  let {data,error}=await sb.from('solicitudes_retiro')
+    .select('id,socio_id,monto,estado,motivo,created_at')
+    .order('created_at',{ascending:false});
+
   if(error)throw error;
+
   $('withdrawList').innerHTML=data?.length
-    ?data.map(w=>'<div class="row"><div><b>'+ownerName(w.socio_id)+'</b><div class="muted">'+new Date(w.created_at).toLocaleDateString('es-AR')+' · '+esc(w.motivo||'Sin motivo')+'</div></div><div style="text-align:right"><b>'+money(w.monto)+'</b><div><span class="pill">'+w.estado+'</span></div>'+(profile.rol==='vendedor'&&w.estado==='pendiente'?'<div class="actions" style="margin-top:7px"><button class="btn green" data-approve="'+w.id+'">Aprobar</button><button class="btn red" data-reject="'+w.id+'">Rechazar</button></div>':'')+'</div></div>').join('')
+    ?data.map(w=>
+      '<div class="row"><div><b>'+esc(ownerName(w.socio_id))+'</b>'+
+      '<div class="muted">'+new Date(w.created_at).toLocaleDateString('es-AR')+' · '+esc(w.motivo||'Sin motivo')+'</div></div>'+
+      '<div style="text-align:right"><b>'+money(w.monto)+'</b><div><span class="pill">'+esc(w.estado)+'</span></div>'+
+      (profile.rol==='vendedor'&&w.estado==='pendiente'
+        ?'<div class="actions" style="margin-top:7px"><button class="btn green" data-approve="'+w.id+'">Aprobar</button><button class="btn red" data-reject="'+w.id+'">Rechazar</button></div>'
+        :'')+
+      '</div></div>'
+    ).join('')
     :'No hay solicitudes.';
 }
 
 $('withdrawList').addEventListener('click',async e=>{
   let id=e.target.dataset.approve||e.target.dataset.reject;
   if(!id)return;
+
   let state=e.target.dataset.approve?'aprobado':'rechazado';
+
   let {error}=await sb.from('solicitudes_retiro').update({
     estado:state,
     resuelto_por:user.id,
     fecha_resolucion:new Date().toISOString()
   }).eq('id',id).eq('estado','pendiente');
+
   if(error)return alert(error.message);
   await loadWithdrawals();
 });
 
 try{
   let {data:{session}}=await sb.auth.getSession();
+
   if(session){
     let {data:{user:u}}=await sb.auth.getUser();
-    let {data:p}=await sb.from('perfiles').select('nombre,username,rol,debe_cambiar_password').eq('id',u.id).single();
+
+    let {data:p}=await sb.from('perfiles')
+      .select('nombre,username,rol,debe_cambiar_password')
+      .eq('id',u.id).single();
+
     if(p)await boot(p);
   }
-}catch(e){console.error(e)}
+}catch(e){
+  console.error(e);
+}
 </script>
 </body>
 </html>
