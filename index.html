@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="es">
 <head>
@@ -5,213 +6,217 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Local compartido</title>
 <style>
-:root{font-family:Inter,system-ui,Arial;color:#172033;background:#f3f5f9}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
-body{margin:0}
+body{margin:0;background:#f5f7fb;color:#172033}
 .shell{display:flex;min-height:100vh}
-.side{width:235px;background:#172033;color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:22px}
-.logo{font-size:21px;font-weight:850;letter-spacing:-.5px}
-.logo small{display:block;color:#aab5c8;font-size:11px;font-weight:500;letter-spacing:1.5px;margin-top:5px}
+.side{width:258px;flex:0 0 258px;background:#fff;border-right:1px solid #e8edf5;color:#172033;padding:30px 20px 22px;display:flex;flex-direction:column;gap:30px}
+.logo{font-size:20px;font-weight:850;letter-spacing:-.8px;color:#172033}
+.logo small{display:block;color:#8490a4;font-size:10px;font-weight:750;letter-spacing:1.8px;margin-top:7px}
 .nav{display:grid;gap:7px}
-.nav button{background:transparent;color:#cbd3df;text-align:left;padding:12px;border-radius:10px}
-.nav button.active,.nav button:hover{background:#2b3850;color:#fff}
-.sidefoot{margin-top:auto;color:#9aa8bc;font-size:12px}
-.main{flex:1;min-width:0;padding:28px 34px}
-.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.head h1{font-size:25px;margin:0}
-.muted{color:#778196}
-.card{background:white;border:1px solid #e5e9f0;border-radius:15px;padding:19px;box-shadow:0 5px 20px #14213a08}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.kicker{font-size:12px;color:#778196}
-.amount{font-size:25px;font-weight:800;margin-top:8px;letter-spacing:-.5px}
-.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
-.btn{background:#263752;color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer}
-.btn.light{background:#edf1f6;color:#29364b}
-.btn.red{background:#fff0ef;color:#a52a24}
-.btn.green{background:#e8f7ef;color:#087343}
-.field{display:grid;gap:6px;margin:11px 0;font-size:13px;color:#536076}
-input,select,textarea{width:100%;border:1px solid #dbe1ea;border-radius:9px;padding:11px;font:inherit;color:#172033;background:#fff}
-label{font-weight:600}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf0f4}
+.nav button{width:100%;background:transparent;color:#657187;text-align:left;padding:13px 14px;border-radius:11px;font-size:14px;font-weight:650;transition:.18s}
+.nav button.active,.nav button:hover{background:#eaf1ff;color:#2459c5}
+.sidefoot{margin-top:auto;color:#98a2b3;font-size:12px;line-height:1.7}
+.main{flex:1;min-width:0;padding:34px 42px;max-width:1600px;margin:0 auto;width:100%}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.head h1{font-size:28px;letter-spacing:-.8px;margin:5px 0 0;font-weight:800}
+.muted{color:#8590a3}
+.card{background:#fff;border:1px solid #e7ecf3;border-radius:17px;padding:22px;box-shadow:0 4px 18px rgba(26,48,86,.035)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:20px}
+.kicker{font-size:11px;color:#8590a3;font-weight:750;letter-spacing:.7px}
+.amount{font-size:29px;font-weight:850;margin-top:12px;letter-spacing:-1px;color:#172033}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.btn{background:#2861d7;color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;transition:.18s;box-shadow:0 3px 8px rgba(40,97,215,.12)}
+.btn:hover{background:#1f50b7;transform:translateY(-1px)}
+.btn.light{background:#eef2f8;color:#43516a;box-shadow:none}
+.btn.light:hover{background:#e3e9f2}
+.btn.red{background:#fff0ef;color:#a52a24;box-shadow:none}
+.btn.green{background:#e8f7ef;color:#087343;box-shadow:none}
+.field{display:grid;gap:7px;margin:13px 0;font-size:13px;color:#526078}
+input,select,textarea{width:100%;border:1px solid #dce3ed;border-radius:10px;padding:12px 13px;font:inherit;color:#172033;background:#fff;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:#6e98ed;box-shadow:0 0 0 3px #2861d71a}
+label{font-weight:650}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #edf0f5}
 .row:last-child{border:0}
-.pill{font-size:11px;background:#edf1f6;border-radius:20px;padding:5px 9px}
+.pill{font-size:11px;background:#edf2fb;color:#49628e;border-radius:30px;padding:6px 10px;font-weight:700}
 .hidden{display:none!important}
 .msg{font-size:13px;margin-top:10px}
 .error{color:#b42318}
 .ok{color:#087443}
 .login{max-width:410px;margin:10vh auto}
-.loginwrap{padding:20px}
+.loginwrap{padding:20px;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#f5f7fb,#eaf1ff)}
 .tablewrap{overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid #edf0f4;white-space:nowrap}
-th{color:#778196;font-weight:650}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f5;white-space:nowrap}
+th{color:#8590a3;font-weight:750;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.sectiontitle h2{margin:0;font-size:18px}
-.notice{background:#fff8e6;border:1px solid #f4e4b6;padding:12px;border-radius:10px;font-size:13px}
-.loginbox{max-width:420px;margin:9vh auto}
+.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.sectiontitle h2{margin:0;font-size:18px;letter-spacing:-.3px}
+.notice{background:#f2f6ff;border:1px solid #dfe9ff;color:#425779;padding:14px;border-radius:12px;font-size:13px}
+.loginbox{max-width:430px;width:100%;margin:0 auto;padding:34px;border:1px solid #e4eaf3;border-radius:20px;box-shadow:0 18px 50px rgba(34,64,112,.09)}
 .loginbox .logo{color:#172033}
-.loginbox .logo small{color:#778196}
-.loginbox .btn{width:100%;margin-top:8px}
-.total{font-size:20px;font-weight:800}
+.loginbox .logo small{color:#8490a4}
+.loginbox .btn{width:100%;margin-top:10px}
+.total{font-size:21px;font-weight:850}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:850px){.side{width:190px}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.main{padding:20px}}
-@media(max-width:620px){.shell{display:block}.side{width:100%;padding:14px;gap:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.sidefoot{display:none}.main{padding:15px}.cards{grid-template-columns:1fr 1fr}.head h1{font-size:20px}}
+@media(max-width:1050px){.main{padding:26px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.side{width:100%;flex:auto;padding:17px;gap:15px;border-right:0;border-bottom:1px solid #e8edf5}.shell{display:block}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.sidefoot{display:none}.main{padding:20px 16px}.head h1{font-size:23px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:16px}.amount{font-size:23px}.head{align-items:flex-start}.formgrid{grid-template-columns:1fr}.loginbox{padding:24px}}
 </style>
 </head>
 <body>
 
 <div id="loginScreen" class="loginwrap">
-<div class="card loginbox">
-<div class="logo">LOCAL COMPARTIDO<small>GESTIÓN DEL LOCAL</small></div>
-<p class="muted">Ingresá con tu usuario y contraseña.</p>
-<form id="loginForm">
-<label class="field">Nombre de usuario<input id="username" autocomplete="username" required></label>
-<label class="field">Contraseña<input id="password" type="password" autocomplete="current-password" required></label>
-<button class="btn">Ingresar</button>
-<div id="loginMsg" class="msg error"></div>
-</form>
-</div>
+  <div class="card loginbox">
+    <div class="logo">LOCAL COMPARTIDO<small>GESTIÓN DEL LOCAL</small></div>
+    <p class="muted">Ingresá con tu usuario y contraseña.</p>
+    <form id="loginForm">
+      <label class="field">Nombre de usuario<input id="username" autocomplete="username" required></label>
+      <label class="field">Contraseña<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn">Ingresar</button>
+      <div id="loginMsg" class="msg error"></div>
+    </form>
+  </div>
 </div>
 
 <div id="appScreen" class="shell hidden">
-<aside class="side">
-<div class="logo">LOCAL COMPARTIDO<small>GESTIÓN DEL LOCAL</small></div>
-<div id="nav" class="nav">
-<button class="active" data-page="inicio">▦ &nbsp; Resumen</button>
-<button data-page="ventas">＋ &nbsp; Nueva venta</button>
-<button data-page="productos">▤ &nbsp; Productos</button>
-<button data-page="retiros">⇄ &nbsp; Retiros</button>
-</div>
-<div class="sidefoot">Sistema interno<br>José · Franco · Agustín · Luciano</div>
-</aside>
+  <aside class="side">
+    <div class="logo">LOCAL COMPARTIDO<small>GESTIÓN DEL LOCAL</small></div>
+    <div id="nav" class="nav">
+      <button class="active" data-page="inicio">▦ &nbsp; Resumen</button>
+      <button data-page="ventas">＋ &nbsp; Nueva venta</button>
+      <button data-page="productos">▤ &nbsp; Productos</button>
+      <button data-page="retiros">⇄ &nbsp; Retiros</button>
+    </div>
+    <div class="sidefoot">Sistema interno<br>José · Franco · Agustín · Luciano</div>
+  </aside>
 
-<main class="main">
-<header class="head">
-<div>
-<div class="muted" id="dateLabel"></div>
-<h1 id="pageTitle">Resumen general</h1>
-</div>
-<div class="actions">
-<span class="pill" id="userPill"></span>
-<button id="logout" class="btn light">Salir</button>
-</div>
-</header>
+  <main class="main">
+    <header class="head">
+      <div>
+        <div class="muted" id="dateLabel"></div>
+        <h1 id="pageTitle">Resumen general</h1>
+      </div>
+      <div class="actions">
+        <span class="pill" id="userPill"></span>
+        <button id="logout" class="btn light">Salir</button>
+      </div>
+    </header>
 
-<div id="forceBox" class="card hidden">
-<h2>Actualizá tu contraseña</h2>
-<p class="muted">Es obligatorio cambiar la contraseña inicial para continuar.</p>
-<form id="changeForm">
-<div class="formgrid">
-<label class="field">Nueva contraseña<input id="newPass" type="password" minlength="8" required></label>
-<label class="field">Repetir contraseña<input id="newPass2" type="password" minlength="8" required></label>
-</div>
-<button class="btn">Guardar contraseña</button>
-<div id="changeMsg" class="msg"></div>
-</form>
-</div>
+    <div id="forceBox" class="card hidden">
+      <h2>Actualizá tu contraseña</h2>
+      <p class="muted">Es obligatorio cambiar la contraseña inicial para continuar.</p>
+      <form id="changeForm">
+        <div class="formgrid">
+          <label class="field">Nueva contraseña<input id="newPass" type="password" minlength="8" required></label>
+          <label class="field">Repetir contraseña<input id="newPass2" type="password" minlength="8" required></label>
+        </div>
+        <button class="btn">Guardar contraseña</button>
+        <div id="changeMsg" class="msg"></div>
+      </form>
+    </div>
 
-<div id="appContent">
+    <div id="appContent">
+      <section id="page-inicio">
+        <div class="cards">
+          <div class="card"><div class="kicker">VENTAS DE HOY</div><div id="kToday" class="amount">$0</div></div>
+          <div class="card"><div class="kicker">VENTAS DE JOSÉ</div><div id="kJose" class="amount">$0</div></div>
+          <div class="card"><div class="kicker">VENTAS DE FRANCO</div><div id="kFranco" class="amount">$0</div></div>
+          <div class="card"><div class="kicker">FONDO FIJO</div><div class="amount">$40.000</div></div>
+        </div>
+        <div class="two">
+          <div class="card">
+            <div class="sectiontitle"><h2>Ventas recientes</h2></div>
+            <div id="recentSales" class="muted">Cargando…</div>
+          </div>
+          <div class="card">
+            <h2 style="font-size:18px;margin-top:0">Acumulado por socio</h2>
+            <div id="ownerTotals"></div>
+            <p class="muted" style="font-size:12px">Importes calculados por propietario del producto, no por vendedor.</p>
+          </div>
+        </div>
+      </section>
 
-<section id="page-inicio">
-<div class="cards">
-<div class="card"><div class="kicker">VENTAS DE HOY</div><div id="kToday" class="amount">$0</div></div>
-<div class="card"><div class="kicker">VENTAS DE JOSÉ</div><div id="kJose" class="amount">$0</div></div>
-<div class="card"><div class="kicker">VENTAS DE FRANCO</div><div id="kFranco" class="amount">$0</div></div>
-<div class="card"><div class="kicker">FONDO FIJO</div><div class="amount">$40.000</div></div>
-</div>
-<div class="two">
-<div class="card">
-<div class="sectiontitle"><h2>Ventas recientes</h2></div>
-<div id="recentSales" class="muted">Cargando…</div>
-</div>
-<div class="card">
-<h2 style="font-size:18px;margin-top:0">Acumulado por socio</h2>
-<div id="ownerTotals"></div>
-<p class="muted" style="font-size:12px">Importes calculados por propietario del producto, no por vendedor.</p>
-</div>
-</div>
-</section>
+      <section id="page-productos" class="hidden">
+        <div class="card">
+          <div class="sectiontitle">
+            <h2>Catálogo de productos</h2>
+            <button id="showProductForm" class="btn">+ Agregar producto</button>
+          </div>
+          <div id="productFormBox" class="notice hidden">
+            <form id="productForm">
+              <div class="formgrid">
+                <label class="field">Nombre<input id="prodName" required></label>
+                <label class="field">Precio ($)<input id="prodPrice" type="number" min="0" step=".01" required></label>
+                <label class="field">Stock inicial<input id="prodStock" type="number" min="0" step="1" value="0" required></label>
+                <label class="field">Propietario<select id="prodOwner" required></select></label>
+              </div>
+              <div class="actions">
+                <button class="btn">Guardar</button>
+                <button type="button" id="cancelProduct" class="btn light">Cancelar</button>
+              </div>
+              <div id="prodMsg" class="msg"></div>
+            </form>
+          </div>
+          <div id="productList" class="tablewrap">Cargando…</div>
+        </div>
+      </section>
 
-<section id="page-productos" class="hidden">
-<div class="card">
-<div class="sectiontitle">
-<h2>Catálogo de productos</h2>
-<button id="showProductForm" class="btn">+ Agregar producto</button>
-</div>
-<div id="productFormBox" class="notice hidden">
-<form id="productForm">
-<div class="formgrid">
-<label class="field">Nombre<input id="prodName" required></label>
-<label class="field">Precio ($)<input id="prodPrice" type="number" min="0" step=".01" required></label>
-<label class="field">Stock inicial<input id="prodStock" type="number" min="0" step="1" value="0" required></label>
-<label class="field">Propietario<select id="prodOwner" required></select></label>
-</div>
-<div class="actions">
-<button class="btn">Guardar</button>
-<button type="button" id="cancelProduct" class="btn light">Cancelar</button>
-</div>
-<div id="prodMsg" class="msg"></div>
-</form>
-</div>
-<div id="productList" class="tablewrap">Cargando…</div>
-</div>
-</section>
+      <section id="page-ventas" class="hidden">
+        <div class="two">
+          <div class="card">
+            <h2 style="font-size:18px;margin-top:0">Cargar venta</h2>
+            <form id="saleForm">
+              <label class="field">Producto<select id="saleProduct" required></select></label>
+              <div class="formgrid">
+                <label class="field">Cantidad<input id="saleQty" type="number" min="1" step="1" value="1" required></label>
+                <label class="field">Descuento ($)<input id="saleDiscount" type="number" min="0" step=".01" value="0"></label>
+              </div>
+              <label class="field">Medio de pago
+                <select id="payMethod">
+                  <option value="efectivo">Efectivo</option>
+                  <option value="transferencia">Transferencia</option>
+                  <option value="tarjeta">Tarjeta</option>
+                </select>
+              </label>
+              <label class="field">Importe cobrado ($)<input id="salePaid" type="number" min="0" step=".01" placeholder="Igual al total si no hay diferencia"></label>
+              <label class="field">Observaciones<input id="saleNotes"></label>
+              <div class="notice">El vendedor se registra automáticamente según el usuario que inició sesión.</div>
+              <p class="total" id="saleTotal">Total: $0</p>
+              <button class="btn">Registrar venta</button>
+              <div id="saleMsg" class="msg"></div>
+            </form>
+          </div>
+          <div class="card">
+            <h2 style="font-size:18px;margin-top:0">Últimas ventas</h2>
+            <div id="salesList"></div>
+          </div>
+        </div>
+      </section>
 
-<section id="page-ventas" class="hidden">
-<div class="two">
-<div class="card">
-<h2 style="font-size:18px;margin-top:0">Cargar venta</h2>
-<form id="saleForm">
-<label class="field">Producto<select id="saleProduct" required></select></label>
-<div class="formgrid">
-<label class="field">Cantidad<input id="saleQty" type="number" min="1" step="1" value="1" required></label>
-<label class="field">Descuento ($)<input id="saleDiscount" type="number" min="0" step=".01" value="0"></label>
-</div>
-<label class="field">Medio de pago<select id="payMethod">
-<option value="efectivo">Efectivo</option>
-<option value="transferencia">Transferencia</option>
-<option value="tarjeta">Tarjeta</option>
-</select></label>
-<label class="field">Importe cobrado ($)<input id="salePaid" type="number" min="0" step=".01" placeholder="Igual al total si no hay diferencia"></label>
-<label class="field">Observaciones<input id="saleNotes"></label>
-<div class="notice">El vendedor se registra automáticamente según el usuario que inició sesión.</div>
-<p class="total" id="saleTotal">Total: $0</p>
-<button class="btn">Registrar venta</button>
-<div id="saleMsg" class="msg"></div>
-</form>
-</div>
-<div class="card">
-<h2 style="font-size:18px;margin-top:0">Últimas ventas</h2>
-<div id="salesList"></div>
-</div>
-</div>
-</section>
-
-<section id="page-retiros" class="hidden">
-<div class="two">
-<div class="card">
-<h2 style="font-size:18px;margin-top:0">Solicitar retiro</h2>
-<div id="withdrawFormWrap">
-<form id="withdrawForm">
-<label class="field">Socio<select id="withdrawOwner"></select></label>
-<label class="field">Monto ($)<input id="withdrawAmount" type="number" min="1" step=".01" required></label>
-<label class="field">Motivo<input id="withdrawReason"></label>
-<button class="btn">Enviar solicitud</button>
-<div id="withdrawMsg" class="msg"></div>
-</form>
-</div>
-<p class="muted">Solo los propietarios pueden solicitar retiros.</p>
-</div>
-<div class="card">
-<h2 style="font-size:18px;margin-top:0">Solicitudes</h2>
-<div id="withdrawList">Cargando…</div>
-</div>
-</div>
-</section>
-
-</div>
-</main>
+      <section id="page-retiros" class="hidden">
+        <div class="two">
+          <div class="card">
+            <h2 style="font-size:18px;margin-top:0">Solicitar retiro</h2>
+            <div id="withdrawFormWrap">
+              <form id="withdrawForm">
+                <label class="field">Socio<select id="withdrawOwner"></select></label>
+                <label class="field">Monto ($)<input id="withdrawAmount" type="number" min="1" step=".01" required></label>
+                <label class="field">Motivo<input id="withdrawReason"></label>
+                <button class="btn">Enviar solicitud</button>
+                <div id="withdrawMsg" class="msg"></div>
+              </form>
+            </div>
+            <p class="muted">Solo los propietarios pueden solicitar retiros.</p>
+          </div>
+          <div class="card">
+            <h2 style="font-size:18px;margin-top:0">Solicitudes</h2>
+            <div id="withdrawList">Cargando…</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 </div>
 
 <script type="module">
@@ -220,7 +225,6 @@ import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 const URL='https://edezufkqxarkniobqebj.supabase.co';
 const KEY='sb_publishable_l2SuEMIgAKtKtMXvi-bgEg_3CsTQc3J';
 const sb=createClient(URL,KEY);
-
 let user=null,profile=null,products=[],owners=[];
 
 const $=id=>document.getElementById(id);
@@ -228,289 +232,246 @@ const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',ma
 const today=()=>{let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString()};
 
 function msg(id,s,ok=false){
-$(id).textContent=s;
-$(id).className='msg '+(ok?'ok':'error');
+  $(id).textContent=s;
+  $(id).className='msg '+(ok?'ok':'error');
 }
 
 async function login(e){
-e.preventDefault();
-msg('loginMsg','Ingresando…');
-try{
-let res=await fetch(URL+'/functions/v1/login-username',{
-method:'POST',
-headers:{'Content-Type':'application/json','apikey':KEY},
-body:JSON.stringify({username:$('username').value.trim(),password:$('password').value})
-});
-let data=await res.json();
-if(!res.ok||!data.session)throw Error(data.error||data.message||'Usuario o contraseña incorrectos');
-await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
-await boot(data.profile);
-}catch(e){msg('loginMsg',e.message)}
+  e.preventDefault();
+  msg('loginMsg','Ingresando…');
+  try{
+    let res=await fetch(URL+'/functions/v1/login-username',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':KEY},
+      body:JSON.stringify({username:$('username').value.trim(),password:$('password').value})
+    });
+    let data=await res.json();
+    if(!res.ok||!data.session)throw Error(data.error||data.message||'Usuario o contraseña incorrectos');
+    await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+    await boot(data.profile);
+  }catch(e){msg('loginMsg',e.message)}
 }
 
 async function boot(p){
-profile=p;
-let {data:{user:u}}=await sb.auth.getUser();
-user=u;
-if(!user)throw Error('No se pudo validar la sesión');
-
-$('loginScreen').classList.add('hidden');
-$('appScreen').classList.remove('hidden');
-$('userPill').textContent=(p.nombre||p.username)+' · '+p.rol;
-$('dateLabel').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-
-if(p.debe_cambiar_password){
-$('forceBox').classList.remove('hidden');
-$('appContent').classList.add('hidden');
-}else{
-$('forceBox').classList.add('hidden');
-$('appContent').classList.remove('hidden');
-await loadAll();
-}
+  profile=p;
+  let {data:{user:u}}=await sb.auth.getUser();
+  user=u;
+  if(!user)throw Error('No se pudo validar la sesión');
+  $('loginScreen').classList.add('hidden');
+  $('appScreen').classList.remove('hidden');
+  $('userPill').textContent=(p.nombre||p.username)+' · '+p.rol;
+  $('dateLabel').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if(p.debe_cambiar_password){
+    $('forceBox').classList.remove('hidden');
+    $('appContent').classList.add('hidden');
+  }else{
+    $('forceBox').classList.add('hidden');
+    $('appContent').classList.remove('hidden');
+    await loadAll();
+  }
 }
 
 $('loginForm').addEventListener('submit',login);
 
 $('changeForm').addEventListener('submit',async e=>{
-e.preventDefault();
-if($('newPass').value!==$('newPass2').value)return msg('changeMsg','Las contraseñas no coinciden.');
-if($('newPass').value.length<8)return msg('changeMsg','Usá al menos 8 caracteres.');
-
-let {error}=await sb.auth.updateUser({password:$('newPass').value});
-if(error)return msg('changeMsg',error.message);
-
-let up=await sb.from('perfiles').update({debe_cambiar_password:false}).eq('id',user.id);
-if(up.error)return msg('changeMsg','La contraseña cambió, pero no se pudo actualizar el perfil: '+up.error.message);
-
-profile.debe_cambiar_password=false;
-$('forceBox').classList.add('hidden');
-$('appContent').classList.remove('hidden');
-msg('changeMsg','Contraseña actualizada.',true);
-await loadAll();
+  e.preventDefault();
+  if($('newPass').value!==$('newPass2').value)return msg('changeMsg','Las contraseñas no coinciden.');
+  if($('newPass').value.length<8)return msg('changeMsg','Usá al menos 8 caracteres.');
+  let {error}=await sb.auth.updateUser({password:$('newPass').value});
+  if(error)return msg('changeMsg',error.message);
+  let up=await sb.from('perfiles').update({debe_cambiar_password:false}).eq('id',user.id);
+  if(up.error)return msg('changeMsg','La contraseña cambió, pero no se pudo actualizar el perfil: '+up.error.message);
+  profile.debe_cambiar_password=false;
+  $('forceBox').classList.add('hidden');
+  $('appContent').classList.remove('hidden');
+  msg('changeMsg','Contraseña actualizada.',true);
+  await loadAll();
 });
 
-$('logout').onclick=async()=>{
-await sb.auth.signOut();
-location.reload();
-};
+$('logout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 
 $('nav').addEventListener('click',e=>{
-let b=e.target.closest('button[data-page]');
-if(!b)return;
-document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));
-document.querySelectorAll('#appContent>section').forEach(x=>x.classList.add('hidden'));
-$('page-'+b.dataset.page).classList.remove('hidden');
-$('pageTitle').textContent=({inicio:'Resumen general',productos:'Productos',ventas:'Nueva venta',retiros:'Retiros'})[b.dataset.page];
+  let b=e.target.closest('button[data-page]');
+  if(!b)return;
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('#appContent>section').forEach(x=>x.classList.add('hidden'));
+  $('page-'+b.dataset.page).classList.remove('hidden');
+  $('pageTitle').textContent=({inicio:'Resumen general',productos:'Productos',ventas:'Nueva venta',retiros:'Retiros'})[b.dataset.page];
 });
 
 async function loadAll(){
-await loadOwners();
-await loadProducts();
-await loadDashboard();
-await loadSales();
-await loadWithdrawals();
+  await loadOwners();
+  await loadProducts();
+  await loadDashboard();
+  await loadSales();
+  await loadWithdrawals();
 }
 
 async function loadOwners(){
-let {data,error}=await sb.from('perfiles').select('id,nombre,username,rol').eq('rol','propietario');
-if(error)throw error;
-owners=data||[];
-for(let id of ['prodOwner','withdrawOwner']){
-$(id).innerHTML=owners.map(o=>'<option value="'+o.id+'">'+o.nombre+'</option>').join('');
-}
+  let {data,error}=await sb.from('perfiles').select('id,nombre,username,rol').eq('rol','propietario');
+  if(error)throw error;
+  owners=data||[];
+  for(let id of ['prodOwner','withdrawOwner']){
+    $(id).innerHTML=owners.map(o=>'<option value="'+o.id+'">'+o.nombre+'</option>').join('');
+  }
 }
 
 async function loadProducts(){
-let {data,error}=await sb.from('productos').select('id,nombre,precio_venta,stock,propietario_id,activo').eq('activo',true).order('nombre');
-if(error)throw error;
-products=data||[];
-
-$('productList').innerHTML=products.length
-?'<table><thead><tr><th>Producto</th><th>Propietario</th><th>Precio</th><th>Stock</th></tr></thead><tbody>'+
-products.map(p=>'<tr><td>'+esc(p.nombre)+'</td><td>'+ownerName(p.propietario_id)+'</td><td>'+money(p.precio_venta)+'</td><td>'+p.stock+'</td></tr>').join('')+
-'</tbody></table>'
-:'<p class="muted">Todavía no hay productos cargados.</p>';
-
-$('saleProduct').innerHTML=products.map(p=>'<option value="'+p.id+'">'+esc(p.nombre)+' · '+money(p.precio_venta)+' · stock '+p.stock+'</option>').join('');
-calcSale();
+  let {data,error}=await sb.from('productos').select('id,nombre,precio_venta,stock,propietario_id,activo').eq('activo',true).order('nombre');
+  if(error)throw error;
+  products=data||[];
+  $('productList').innerHTML=products.length
+    ?'<table><thead><tr><th>Producto</th><th>Propietario</th><th>Precio</th><th>Stock</th></tr></thead><tbody>'+
+      products.map(p=>'<tr><td>'+esc(p.nombre)+'</td><td>'+ownerName(p.propietario_id)+'</td><td>'+money(p.precio_venta)+'</td><td>'+p.stock+'</td></tr>').join('')+
+      '</tbody></table>'
+    :'<p class="muted">Todavía no hay productos cargados.</p>';
+  $('saleProduct').innerHTML=products.map(p=>'<option value="'+p.id+'">'+esc(p.nombre)+' · '+money(p.precio_venta)+' · stock '+p.stock+'</option>').join('');
+  calcSale();
 }
 
-function ownerName(id){
-return owners.find(o=>o.id===id)?.nombre||'Sin asignar';
-}
-
-function esc(s){
-return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function ownerName(id){return owners.find(o=>o.id===id)?.nombre||'Sin asignar'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 $('showProductForm').onclick=()=>$('productFormBox').classList.toggle('hidden');
 $('cancelProduct').onclick=()=>$('productFormBox').classList.add('hidden');
 
 $('productForm').addEventListener('submit',async e=>{
-e.preventDefault();
-let row={
-nombre:$('prodName').value.trim(),
-precio_venta:Number($('prodPrice').value),
-stock:Number($('prodStock').value),
-propietario_id:$('prodOwner').value
-};
-let {error}=await sb.from('productos').insert(row);
-if(error)return msg('prodMsg',error.message);
-msg('prodMsg','Producto guardado.',true);
-e.target.reset();
-$('productFormBox').classList.add('hidden');
-await loadProducts();
+  e.preventDefault();
+  let row={
+    nombre:$('prodName').value.trim(),
+    precio_venta:Number($('prodPrice').value),
+    stock:Number($('prodStock').value),
+    propietario_id:$('prodOwner').value
+  };
+  let {error}=await sb.from('productos').insert(row);
+  if(error)return msg('prodMsg',error.message);
+  msg('prodMsg','Producto guardado.',true);
+  e.target.reset();
+  $('productFormBox').classList.add('hidden');
+  await loadProducts();
 });
 
 function calcSale(){
-let p=products.find(x=>x.id===$('saleProduct').value);
-let q=Number($('saleQty').value||0);
-let d=Number($('saleDiscount').value||0);
-$('saleTotal').textContent='Total: '+money(Math.max(0,(p?.precio_venta||0)*q-d));
+  let p=products.find(x=>x.id===$('saleProduct').value);
+  let q=Number($('saleQty').value||0);
+  let d=Number($('saleDiscount').value||0);
+  $('saleTotal').textContent='Total: '+money(Math.max(0,(p?.precio_venta||0)*q-d));
 }
-
 $('saleProduct').onchange=calcSale;
 $('saleQty').oninput=calcSale;
 $('saleDiscount').oninput=calcSale;
 
 $('saleForm').addEventListener('submit',async e=>{
-e.preventDefault();
-
-let p=products.find(x=>x.id===$('saleProduct').value);
-let q=Number($('saleQty').value);
-let discount=Number($('saleDiscount').value||0);
-
-if(!p)return msg('saleMsg','Primero cargá productos.');
-if(q<1||q>p.stock)return msg('saleMsg','Cantidad inválida o stock insuficiente.');
-
-let total=p.precio_venta*q-discount;
-let paid=$('salePaid').value===''?total:Number($('salePaid').value);
-
-if(discount>p.precio_venta*q||paid<0)return msg('saleMsg','Revisá descuento e importe cobrado.');
-
-let {data:vid,error}=await sb.rpc('registrar_venta',{
-p_items:[{producto_id:p.id,cantidad:q}],
-p_descuento:discount,
-p_monto_cobrado:paid,
-p_observaciones:$('saleNotes').value||null
-});
-
-if(error)return msg('saleMsg',error.message);
-
-let {error:pe}=await sb.from('pagos_venta').insert({
-venta_id:vid,
-medio_pago:$('payMethod').value,
-monto:paid,
-estado_acreditacion:$('payMethod').value==='tarjeta'?'pendiente':'acreditado',
-fecha_acreditacion:$('payMethod').value==='tarjeta'?null:new Date().toISOString()
-});
-
-if(pe)return msg('saleMsg','Venta registrada, pero falló el registro del medio de pago: '+pe.message);
-
-msg('saleMsg','Venta registrada correctamente.',true);
-e.target.reset();
-$('saleQty').value=1;
-$('saleDiscount').value=0;
-await loadProducts();
-await loadDashboard();
-await loadSales();
+  e.preventDefault();
+  let p=products.find(x=>x.id===$('saleProduct').value);
+  let q=Number($('saleQty').value);
+  let discount=Number($('saleDiscount').value||0);
+  if(!p)return msg('saleMsg','Primero cargá productos.');
+  if(q<1||q>p.stock)return msg('saleMsg','Cantidad inválida o stock insuficiente.');
+  let total=p.precio_venta*q-discount;
+  let paid=$('salePaid').value===''?total:Number($('salePaid').value);
+  if(discount>p.precio_venta*q||paid<0)return msg('saleMsg','Revisá descuento e importe cobrado.');
+  let {data:vid,error}=await sb.rpc('registrar_venta',{
+    p_items:[{producto_id:p.id,cantidad:q}],
+    p_descuento:discount,
+    p_monto_cobrado:paid,
+    p_observaciones:$('saleNotes').value||null
+  });
+  if(error)return msg('saleMsg',error.message);
+  let {error:pe}=await sb.from('pagos_venta').insert({
+    venta_id:vid,
+    medio_pago:$('payMethod').value,
+    monto:paid,
+    estado_acreditacion:$('payMethod').value==='tarjeta'?'pendiente':'acreditado',
+    fecha_acreditacion:$('payMethod').value==='tarjeta'?null:new Date().toISOString()
+  });
+  if(pe)return msg('saleMsg','Venta registrada, pero falló el registro del medio de pago: '+pe.message);
+  msg('saleMsg','Venta registrada correctamente.',true);
+  e.target.reset();
+  $('saleQty').value=1;
+  $('saleDiscount').value=0;
+  await loadProducts();
+  await loadDashboard();
+  await loadSales();
 });
 
 async function loadDashboard(){
-let start=today();
-let {data:vs,error}=await sb.from('ventas').select('id,fecha,monto_cobrar,monto_cobrado,vendedor_id').gte('fecha',start).order('fecha',{ascending:false});
-if(error)throw error;
-
-let ids=(vs||[]).map(v=>v.id);
-let details=[];
-
-if(ids.length){
-let r=await sb.from('detalle_ventas').select('venta_id,propietario_producto_id,total_final_linea,total_linea').in('venta_id',ids);
-if(r.error)throw r.error;
-details=r.data||[];
-}
-
-let totals={};
-for(let d of details){
-let k=d.propietario_producto_id||'none';
-totals[k]=(totals[k]||0)+Number(d.total_final_linea??d.total_linea??0);
-}
-
-let sum=Object.values(totals).reduce((a,b)=>a+b,0);
-
-$('kToday').textContent=money(sum);
-$('kJose').textContent=money(totals[owners.find(o=>o.username==='JoseToys')?.id]||0);
-$('kFranco').textContent=money(totals[owners.find(o=>o.username==='FrancoArtesanal')?.id]||0);
-
-$('ownerTotals').innerHTML=owners.map(o=>'<div class="row"><span>'+esc(o.nombre)+'</span><b>'+money(totals[o.id]||0)+'</b></div>').join('');
-
-$('recentSales').innerHTML=vs?.length
-?vs.slice(0,7).map(v=>'<div class="row"><span>'+new Date(v.fecha).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'</span><b>'+money(v.monto_cobrar)+'</b></div>').join('')
-:'Todavía no hay ventas hoy.';
+  let start=today();
+  let {data:vs,error}=await sb.from('ventas').select('id,fecha,monto_cobrar,monto_cobrado,vendedor_id').gte('fecha',start).order('fecha',{ascending:false});
+  if(error)throw error;
+  let ids=(vs||[]).map(v=>v.id);
+  let details=[];
+  if(ids.length){
+    let r=await sb.from('detalle_ventas').select('venta_id,propietario_producto_id,total_final_linea,total_linea').in('venta_id',ids);
+    if(r.error)throw r.error;
+    details=r.data||[];
+  }
+  let totals={};
+  for(let d of details){
+    let k=d.propietario_producto_id||'none';
+    totals[k]=(totals[k]||0)+Number(d.total_final_linea??d.total_linea??0);
+  }
+  let sum=Object.values(totals).reduce((a,b)=>a+b,0);
+  $('kToday').textContent=money(sum);
+  $('kJose').textContent=money(totals[owners.find(o=>o.username==='JoseToys')?.id]||0);
+  $('kFranco').textContent=money(totals[owners.find(o=>o.username==='FrancoArtesanal')?.id]||0);
+  $('ownerTotals').innerHTML=owners.map(o=>'<div class="row"><span>'+esc(o.nombre)+'</span><b>'+money(totals[o.id]||0)+'</b></div>').join('');
+  $('recentSales').innerHTML=vs?.length
+    ?vs.slice(0,7).map(v=>'<div class="row"><span>'+new Date(v.fecha).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'</span><b>'+money(v.monto_cobrar)+'</b></div>').join('')
+    :'Todavía no hay ventas hoy.';
 }
 
 async function loadSales(){
-let {data,error}=await sb.from('ventas').select('id,fecha,monto_cobrar,monto_cobrado').order('fecha',{ascending:false}).limit(10);
-if(error)throw error;
-
-$('salesList').innerHTML=data?.length
-?data.map(v=>'<div class="row"><span>'+new Date(v.fecha).toLocaleString('es-AR')+'</span><b>'+money(v.monto_cobrar)+'</b></div>').join('')
-:'Sin ventas registradas.';
+  let {data,error}=await sb.from('ventas').select('id,fecha,monto_cobrar,monto_cobrado').order('fecha',{ascending:false}).limit(10);
+  if(error)throw error;
+  $('salesList').innerHTML=data?.length
+    ?data.map(v=>'<div class="row"><span>'+new Date(v.fecha).toLocaleString('es-AR')+'</span><b>'+money(v.monto_cobrar)+'</b></div>').join('')
+    :'Sin ventas registradas.';
 }
 
 $('withdrawForm').addEventListener('submit',async e=>{
-e.preventDefault();
-
-if(profile.rol!=='propietario')return msg('withdrawMsg','Solo los propietarios pueden solicitar retiros.');
-
-let {error}=await sb.from('solicitudes_retiro').insert({
-socio_id:$('withdrawOwner').value,
-solicitado_por:user.id,
-monto:Number($('withdrawAmount').value),
-motivo:$('withdrawReason').value||null
-});
-
-if(error)return msg('withdrawMsg',error.message);
-
-msg('withdrawMsg','Solicitud enviada.',true);
-e.target.reset();
-await loadWithdrawals();
+  e.preventDefault();
+  if(profile.rol!=='propietario')return msg('withdrawMsg','Solo los propietarios pueden solicitar retiros.');
+  let {error}=await sb.from('solicitudes_retiro').insert({
+    socio_id:$('withdrawOwner').value,
+    solicitado_por:user.id,
+    monto:Number($('withdrawAmount').value),
+    motivo:$('withdrawReason').value||null
+  });
+  if(error)return msg('withdrawMsg',error.message);
+  msg('withdrawMsg','Solicitud enviada.',true);
+  e.target.reset();
+  await loadWithdrawals();
 });
 
 async function loadWithdrawals(){
-let {data,error}=await sb.from('solicitudes_retiro').select('id,socio_id,monto,estado,motivo,created_at').order('created_at',{ascending:false});
-if(error)throw error;
-
-$('withdrawList').innerHTML=data?.length
-?data.map(w=>'<div class="row"><div><b>'+ownerName(w.socio_id)+'</b><div class="muted">'+new Date(w.created_at).toLocaleDateString('es-AR')+' · '+esc(w.motivo||'Sin motivo')+'</div></div><div style="text-align:right"><b>'+money(w.monto)+'</b><div><span class="pill">'+w.estado+'</span></div>'+
-(profile.rol==='vendedor'&&w.estado==='pendiente'?'<div class="actions" style="margin-top:7px"><button class="btn green" data-approve="'+w.id+'">Aprobar</button><button class="btn red" data-reject="'+w.id+'">Rechazar</button></div>':'')+
-'</div></div>').join('')
-:'No hay solicitudes.';
+  let {data,error}=await sb.from('solicitudes_retiro').select('id,socio_id,monto,estado,motivo,created_at').order('created_at',{ascending:false});
+  if(error)throw error;
+  $('withdrawList').innerHTML=data?.length
+    ?data.map(w=>'<div class="row"><div><b>'+ownerName(w.socio_id)+'</b><div class="muted">'+new Date(w.created_at).toLocaleDateString('es-AR')+' · '+esc(w.motivo||'Sin motivo')+'</div></div><div style="text-align:right"><b>'+money(w.monto)+'</b><div><span class="pill">'+w.estado+'</span></div>'+(profile.rol==='vendedor'&&w.estado==='pendiente'?'<div class="actions" style="margin-top:7px"><button class="btn green" data-approve="'+w.id+'">Aprobar</button><button class="btn red" data-reject="'+w.id+'">Rechazar</button></div>':'')+'</div></div>').join('')
+    :'No hay solicitudes.';
 }
 
 $('withdrawList').addEventListener('click',async e=>{
-let id=e.target.dataset.approve||e.target.dataset.reject;
-if(!id)return;
-
-let state=e.target.dataset.approve?'aprobado':'rechazado';
-
-let {error}=await sb.from('solicitudes_retiro').update({
-estado:state,
-resuelto_por:user.id,
-fecha_resolucion:new Date().toISOString()
-}).eq('id',id).eq('estado','pendiente');
-
-if(error)return alert(error.message);
-await loadWithdrawals();
+  let id=e.target.dataset.approve||e.target.dataset.reject;
+  if(!id)return;
+  let state=e.target.dataset.approve?'aprobado':'rechazado';
+  let {error}=await sb.from('solicitudes_retiro').update({
+    estado:state,
+    resuelto_por:user.id,
+    fecha_resolucion:new Date().toISOString()
+  }).eq('id',id).eq('estado','pendiente');
+  if(error)return alert(error.message);
+  await loadWithdrawals();
 });
 
 try{
-let {data:{session}}=await sb.auth.getSession();
-if(session){
-let {data:{user:u}}=await sb.auth.getUser();
-let {data:p}=await sb.from('perfiles').select('nombre,username,rol,debe_cambiar_password').eq('id',u.id).single();
-if(p)await boot(p);
-}
+  let {data:{session}}=await sb.auth.getSession();
+  if(session){
+    let {data:{user:u}}=await sb.auth.getUser();
+    let {data:p}=await sb.from('perfiles').select('nombre,username,rol,debe_cambiar_password').eq('id',u.id).single();
+    if(p)await boot(p);
+  }
 }catch(e){console.error(e)}
 </script>
 </body>
