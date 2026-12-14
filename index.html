@@ -196,11 +196,13 @@ th{color:#8590a3;font-weight:750;font-size:11px;text-transform:uppercase;letter-
 
       <section id="page-retiros" class="hidden">
         <div class="two">
-          <div class="card">
+          <div class="card" id="withdrawRequestCard">
             <h2 style="font-size:18px;margin-top:0">Solicitar retiro</h2>
             <div id="withdrawFormWrap">
+              <div class="notice" id="withdrawOwnerNotice" style="margin-bottom:15px">
+                El retiro se solicitará a nombre de tu propia cuenta.
+              </div>
               <form id="withdrawForm">
-                <label class="field">Socio<select id="withdrawOwner"></select></label>
                 <label class="field">Monto ($)<input id="withdrawAmount" type="number" min="1" step=".01" required></label>
                 <label class="field">Motivo<input id="withdrawReason"></label>
                 <button class="btn">Enviar solicitud</button>
@@ -260,6 +262,10 @@ async function boot(p){
   $('loginScreen').classList.add('hidden');
   $('appScreen').classList.remove('hidden');
   $('userPill').textContent=(p.nombre||p.username)+' · '+p.rol;
+
+  // Los vendedores no pueden solicitar retiros.
+  $('withdrawRequestCard').classList.toggle('hidden',p.rol!=='propietario');
+
   $('dateLabel').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   if(p.debe_cambiar_password){
     $('forceBox').classList.remove('hidden');
@@ -311,9 +317,12 @@ async function loadOwners(){
   let {data,error}=await sb.from('perfiles').select('id,nombre,username,rol').eq('rol','propietario');
   if(error)throw error;
   owners=data||[];
-  for(let id of ['prodOwner','withdrawOwner']){
-    $(id).innerHTML=owners.map(o=>'<option value="'+o.id+'">'+o.nombre+'</option>').join('');
-  }
+
+  // El selector de propietario queda solamente en el alta de productos.
+  $('prodOwner').innerHTML=owners.map(o=>'<option value="'+o.id+'">'+esc(o.nombre)+'</option>').join('');
+
+  // No se carga ningún selector para retiros.
+  // La identidad del socio se toma de la sesión autenticada.
 }
 
 async function loadProducts(){
@@ -431,15 +440,29 @@ async function loadSales(){
 
 $('withdrawForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(profile.rol!=='propietario')return msg('withdrawMsg','Solo los propietarios pueden solicitar retiros.');
+
+  if(profile.rol!=='propietario')
+    return msg('withdrawMsg','Solo los propietarios pueden solicitar retiros.');
+
+  if(!user?.id)
+    return msg('withdrawMsg','No se pudo identificar al usuario. Cerrá sesión y volvé a ingresar.');
+
+  let amount=Number($('withdrawAmount').value);
+  if(!Number.isFinite(amount)||amount<=0)
+    return msg('withdrawMsg','Ingresá un monto válido.');
+
+  // IMPORTANTE: socio_id y solicitado_por se asignan al usuario autenticado.
+  // No existe ningún selector que permita elegir al otro socio.
   let {error}=await sb.from('solicitudes_retiro').insert({
-    socio_id:$('withdrawOwner').value,
+    socio_id:user.id,
     solicitado_por:user.id,
-    monto:Number($('withdrawAmount').value),
-    motivo:$('withdrawReason').value||null
+    monto:amount,
+    motivo:$('withdrawReason').value.trim()||null
   });
+
   if(error)return msg('withdrawMsg',error.message);
-  msg('withdrawMsg','Solicitud enviada.',true);
+
+  msg('withdrawMsg','Solicitud enviada correctamente.',true);
   e.target.reset();
   await loadWithdrawals();
 });
