@@ -137,23 +137,48 @@ th{color:var(--muted);font-weight:800;font-size:11px;text-transform:uppercase;le
   .sale-preview img,.sale-preview .placeholder{width:75px;height:75px}
 }
 
-.catalog-wrap{min-height:100vh;background:#f5f4fc;padding:24px 16px 60px}
-.catalog-inner{max-width:1180px;margin:auto}
-.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.catalog-hero{background:linear-gradient(135deg,#171536,#39316f);color:white;border-radius:22px;padding:30px;margin-bottom:22px}
-.catalog-hero h1{margin:0 0 8px;font-size:clamp(26px,5vw,40px)}
-.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:15px}
-.catalog-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.catalog-item img{width:100%;height:180px;object-fit:cover;background:#f0edff}
-.catalog-item-body{padding:14px;display:grid;gap:8px;flex:1}
-.catalog-price{font-size:20px;font-weight:900;color:var(--navy)}
+/* CATÁLOGO PÚBLICO · identidad juguetería FIGUNAUTA */
+.catalog-wrap{min-height:100vh;background:#fff9ed;padding:22px 18px 64px;color:#20204a}
+.catalog-inner{max-width:1240px;margin:auto}
+.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;padding:4px 2px}
+.catalog-top .logo-name{font-size:25px;letter-spacing:-1.2px;color:#20204a!important}
+.catalog-top .logo small{color:#77738d!important}
+.catalog-top .btn{background:#20204a;color:#fff;border-radius:999px;padding:12px 20px;box-shadow:0 5px 0 #11112e}
+.catalog-hero{position:relative;isolation:isolate;overflow:hidden;min-height:270px;display:flex;align-items:center;background:#ffcf38;color:#20204a;border:4px solid #20204a;border-radius:30px;padding:38px 42px;margin-bottom:26px;box-shadow:0 9px 0 #20204a}
+.catalog-hero:before,.catalog-hero:after{content:"";position:absolute;z-index:-1;border:4px solid #20204a;border-radius:50%;}
+.catalog-hero:before{width:270px;height:270px;right:9%;top:-125px;background:#ff5b58;box-shadow:0 0 0 13px #fff9ed,0 0 0 17px #20204a}
+.catalog-hero:after{width:130px;height:130px;right:4%;bottom:-80px;background:#47d4df}
+.catalog-hero h1{max-width:660px;margin:0 0 12px;font-size:clamp(34px,5.4vw,62px);line-height:.98;letter-spacing:-2.6px;font-weight:1000;text-transform:uppercase}
+.catalog-hero p{max-width:520px;margin:0!important;color:#333052!important;font-size:17px;font-weight:650}
+.catalog-hero p:after{content:" ✦ JUGÁ, COLECCIONÁ, DIVERTITE";display:block;margin-top:18px;font-size:11px;letter-spacing:1.6px;font-weight:950;color:#e34342}
+#catalogMessage{margin:8px 0 14px}
+.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.catalog-layout .sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 16px}
+.catalog-layout .sectiontitle h2{font-size:25px;letter-spacing:-.8px;margin:0;color:#20204a}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.catalog-item{position:relative;background:#fff;border:2px solid #20204a;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 0 #20204a;transition:transform .18s,box-shadow .18s}
+.catalog-item:hover{transform:translateY(-5px) rotate(-.35deg);box-shadow:0 10px 0 #20204a}
+.catalog-item img{width:100%;height:205px;object-fit:contain;padding:12px;background:#f1f6ff;border-bottom:2px solid #20204a}
+.catalog-item-body{padding:15px;display:grid;gap:9px;flex:1}
+.catalog-item-body>b{font-size:15px;line-height:1.25;color:#20204a}
+.catalog-price{font-size:23px;font-weight:1000;color:#e74745;letter-spacing:-.7px}
+.catalog-item .muted{font-size:12px}
 .catalog-controls{display:flex;gap:8px;align-items:center;margin-top:auto}
-.catalog-controls input{max-width:76px}
-.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
-.catalog-cart{position:sticky;top:15px}
-.status-chip{display:inline-block;padding:6px 10px;border-radius:20px;background:#efedff;color:#5948a6;font-size:12px;font-weight:800}
+.catalog-controls input{max-width:74px;border:2px solid #d9d8e7;border-radius:10px;padding:10px}
+.catalog-controls .btn{flex:1;background:#36c7d4;color:#152044;border-radius:11px;box-shadow:0 3px 0 #20204a;font-weight:900}
+.catalog-controls .btn:hover{background:#59dce5}
+.catalog-cart{position:sticky;top:15px;border:2px solid #20204a!important;border-radius:22px!important;box-shadow:0 6px 0 #20204a!important;padding:21px!important}
+.catalog-cart h2{font-size:21px!important;color:#20204a}
+.catalog-cart .total{color:#e74745}
+.catalog-cart .btn{background:#ff5b58;border-radius:12px;box-shadow:0 4px 0 #20204a}
+.catalog-cart .btn.light{background:#edf0ff;color:#20204a;box-shadow:none}
+.catalog-cart .field{font-size:12px;font-weight:800;color:#45415f}
+.catalog-cart input,.catalog-cart select,.catalog-cart textarea{border:2px solid #e3e1ed;border-radius:11px}
+.catalog-cart .image-help{font-size:11px;line-height:1.5;color:#77738d;margin-top:10px}
+.status-chip{display:inline-block;padding:6px 10px;border-radius:20px;background:#e5faff;color:#176b78;font-size:12px;font-weight:850}
+.catalog-wrap .card{border-color:#20204a}
 @media(max-width:850px){.catalog-layout{grid-template-columns:1fr}.catalog-cart{position:static}}
-@media(max-width:520px){.catalog-top{align-items:flex-start}.catalog-hero{padding:22px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.catalog-item img{height:135px}.catalog-item-body{padding:10px}}
+@media(max-width:520px){.catalog-wrap{padding:14px 12px 44px}.catalog-top{align-items:center}.catalog-top .logo svg{width:42px!important;height:42px!important}.catalog-top .logo-name{font-size:21px}.catalog-top .btn{padding:10px 13px;font-size:12px}.catalog-hero{min-height:225px;padding:25px 21px;border-radius:23px;box-shadow:0 6px 0 #20204a}.catalog-hero h1{font-size:clamp(32px,9vw,43px);letter-spacing:-1.7px;max-width:75%}.catalog-hero p{font-size:14px;max-width:75%}.catalog-hero:before{width:150px;height:150px;right:-35px;top:-35px;box-shadow:0 0 0 8px #fff9ed,0 0 0 12px #20204a}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.catalog-item{border-radius:15px}.catalog-item img{height:145px;padding:8px}.catalog-item-body{padding:10px;gap:7px}.catalog-item-body>b{font-size:13px}.catalog-price{font-size:18px}.catalog-controls{gap:5px}.catalog-controls input{max-width:55px;padding:8px 5px}.catalog-controls .btn{padding:9px 7px;font-size:12px}.catalog-layout .sectiontitle h2{font-size:21px}}
 </style>
 </head>
 
@@ -198,7 +223,7 @@ th{color:var(--muted);font-weight:800;font-size:11px;text-transform:uppercase;le
       <div class="logo"><svg viewBox="0 0 100 100" style="width:48px;height:48px"><use href="#figunauta-logo"/></svg><div><div class="logo-name" style="color:var(--navy)">FIGUNAUTA</div><small style="color:#8985a7">UN UNIVERSO DE JUGUETES</small></div></div>
       <button class="btn light" id="openOrderLookup">Consultar pedido</button>
     </div>
-    <div class="catalog-hero"><h1>Encontrá tu próxima figura favorita</h1><p style="margin:0;color:#d8d4f3">Elegí tus productos y armá tu pedido online.</p></div>
+    <div class="catalog-hero"><div><h1>El universo de los juguetes te espera</h1><p>Encontrá tus figuras favoritas, elegí tus productos y armá tu pedido online.</p></div></div>
     <div id="catalogMessage" class="msg"></div>
     <div class="catalog-layout">
       <div><div class="sectiontitle"><h2>Productos disponibles</h2><span class="muted" id="catalogCount"></span></div><div id="catalogProducts" class="catalog-grid">Cargando catálogo…</div></div>
