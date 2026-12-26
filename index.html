@@ -2222,5 +2222,110 @@ if(isCatalog){
 }
 
 </script>
-</body>
+<!-- Identidad oficial de ToysLab -->
+<style>
+  .toyrex-ready .brand-mark {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 auto;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .toyrex-ready .brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .toyrex-ready .loginbox .logo {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .toyrex-ready .loginbox .brand-mark {
+    width: 145px;
+    height: 145px;
+  }
+
+  .toyrex-ready .loginbox .logo-name {
+    display: none;
+  }
+
+  .toyrex-ready .hero-art #heroMonogram,
+  .toyrex-ready .hero-art #heroImage {
+    display: none !important;
+  }
+
+  .toyrex-ready .hero-art .toyrex-feature {
+    display: block;
+    width: min(100%, 330px);
+    max-height: 330px;
+    object-fit: contain;
+    border-radius: 0;
+    filter: drop-shadow(0 16px 22px #0008);
+  }
+
+  @media (max-width: 570px) {
+    .toyrex-ready .catalog-top .brand-mark {
+      width: 60px;
+      height: 60px;
+    }
+
+    .toyrex-ready .catalog-top .logo > div {
+      display: none;
+    }
+
+    .toyrex-ready .hero-art {
+      display: grid;
+      order: -1;
+      min-height: 0;
+    }
+
+    .toyrex-ready .hero-art .toyrex-feature {
+      width: min(68%, 210px);
+      max-height: 210px;
+    }
+  }
+</style>
+
+<script>
+(() => {
+  const logoURL = "https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyslab-toyrex-7d9f2e3ab8174c8e.webp";
+
+  const logo = new Image();
+
+  logo.onload = () => {
+    document.querySelectorAll(".brand-mark").forEach(mark => {
+      const image = logo.cloneNode();
+      image.alt = "";
+      mark.replaceChildren(image);
+      mark.closest(".logo")?.setAttribute("aria-label", "ToysLab");
+    });
+
+    const hero = document.querySelector(".hero-art");
+
+    if (hero) {
+      const mascot = logo.cloneNode();
+      mascot.className = "toyrex-feature";
+      mascot.alt = "Toyrex, la mascota oficial de ToysLab";
+      hero.removeAttribute("aria-hidden");
+      hero.appendChild(mascot);
+    }
+
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/webp";
+    favicon.href = logoURL;
+    document.head.appendChild(favicon);
+
+    document.documentElement.classList.add("toyrex-ready");
+  };
+
+  logo.src = logoURL;
+})();
+</script></body>
 </html>
