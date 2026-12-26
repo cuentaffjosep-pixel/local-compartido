@@ -2677,6 +2677,131 @@ if(isCatalog){
 }
 
 </script>
+<style>
+.hero-art.toyrex-speech {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:15px;
+}
 
+.toyrex-dialogo {
+  position:relative;
+  z-index:2;
+  width:min(100%, 270px);
+  padding:12px 15px;
+  background:#fff;
+  color:#142033;
+  border:2px solid #101522;
+  border-radius:19px;
+  box-shadow:0 5px 0 #0b122399;
+  text-align:center;
+  line-height:1.35;
+}
+
+.toyrex-dialogo::after {
+  content:"";
+  position:absolute;
+  left:calc(50% - 9px);
+  bottom:-10px;
+  width:16px;
+  height:16px;
+  background:#fff;
+  border-bottom:2px solid #101522;
+  border-right:2px solid #101522;
+  transform:rotate(45deg);
+}
+
+.toyrex-dialogo strong {
+  display:block;
+  font-size:13px;
+  font-weight:850;
+  color:#1c67c7;
+}
+
+.toyrex-dialogo span {
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  margin-top:5px;
+}
+
+.hero-art.toyrex-speech .toyrex-mascot {
+  height:310px;
+}
+
+@media(max-width:840px) {
+  .hero-art.toyrex-speech .toyrex-mascot {
+    height:240px;
+  }
+}
+
+@media(max-width:570px) {
+  .hero-art.toyrex-speech .toyrex-mascot {
+    height:195px;
+  }
+
+  .toyrex-dialogo {
+    max-width:255px;
+  }
+}
+</style>
+
+<script>
+(() => {
+  const hero = document.querySelector(".hero-art");
+
+  if (!hero || hero.querySelector(".toyrex-dialogo")) return;
+
+  const frases = [
+    "¡Acá la diversión nunca se extingue!",
+    "¡Bienvenido a mi mundo jurásico!",
+    "¡Hoy es un gran día para sonreír!",
+    "¡Que comience la aventura!",
+    "¡Te mando un abrazo jurásico!",
+    "¡La imaginación no tiene límites!",
+    "¡Soltá tu lado jurásico!",
+    "¡Los buenos momentos merecen un rugido!",
+    "¡Qué alegría verte por acá!",
+    "¡Nunca es tarde para volver a jugar!"
+  ];
+
+  let anterior = -1;
+
+  try {
+    const guardado = localStorage.getItem("toyslab-frase-toyrex");
+
+    if (guardado !== null) {
+      anterior = Number(guardado);
+    }
+  } catch (e) {}
+
+  let indice = Math.floor(Math.random() * frases.length);
+
+  if (indice === anterior) {
+    indice = (indice + 1 +
+      Math.floor(Math.random() * (frases.length - 1))) %
+      frases.length;
+  }
+
+  try {
+    localStorage.setItem("toyslab-frase-toyrex", String(indice));
+  } catch (e) {}
+
+  const globo = document.createElement("div");
+  globo.className = "toyrex-dialogo";
+
+  const titulo = document.createElement("strong");
+  titulo.textContent = "¡Hola! Soy Toyrex, la mascota de ToysLab.";
+
+  const mensaje = document.createElement("span");
+  mensaje.textContent = frases[indice];
+
+  globo.append(titulo, mensaje);
+  hero.prepend(globo);
+  hero.classList.add("toyrex-speech");
+})();
+</script>
 </body>
 </html>
