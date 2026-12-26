@@ -1986,640 +1986,274 @@ $('withdrawList').addEventListener('click',async e=>{
 });
 
 /* CATÁLOGO PÚBLICO */
-
 let cart={};
-
-const isCatalog=
-  new URLSearchParams(location.search).get('admin')!=='1';
-
+let reservando=false;
+const isCatalog=new URLSearchParams(location.search).get('admin')!=='1';
 const WHATSAPP='https://wa.me/5492994630599';
-
-const whatsAppLink=text=>
-  WHATSAPP+'?text='+encodeURIComponent(text);
-
-function setCatalogMessage(text,ok=false){
-
-  $('catalogMessage').textContent=text;
-
-  $('catalogMessage').className='msg '+(ok?'ok':'error');
-
-}
-
-function renderCart(){
-
-  const entries=Object.entries(cart).filter(([id,q])=>q>0);
-
-  if(!entries.length){
-
-    $('cartItems').innerHTML='Todavía no agregaste productos.';
-
-    $('cartTotal').textContent=money(0);
-
-    return;
-
-  }
-
-  let total=0;
-
-  $('cartItems').innerHTML=entries.map(([id,q])=>{
-
-    const p=products.find(x=>x.id===id);
-
-    if(!p)return '';
-
-    total+=Number(p.precio_venta)*q;
-
-    return `
-      <div class="row">
-
-        <div style="min-width:0">
-
-          <b>${esc(p.nombre)}</b>
-
-          <div class="muted">
-            ${q} × ${money(p.precio_venta)}
-          </div>
-
-        </div>
-
-        <div class="actions">
-
-          <button class="btn light"
-            data-cart-minus="${id}" type="button">−</button>
-
-          <button class="btn light"
-            data-cart-plus="${id}" type="button">+</button>
-
-        </div>
-
-      </div>
-    `;
-
-  }).join('');
-
-  $('cartTotal').textContent=money(total);
-
-}
-
-async function loadPublicCatalog(){
-
-  $('loginScreen').classList.add('hidden');
-
-  $('appScreen').classList.add('hidden');
-
-  $('publicCatalog').classList.remove('hidden');
-
-  const {data,error}=await sb.rpc('catalogo_publico');
-
-  if(error){
-
-    $('catalogProducts').textContent=
-      'No se pudo cargar el catálogo: '+error.message;
-
-    return;
-
-  }
-
-  products=(Array.isArray(data)?data:[]).map(p=>({
-    ...p,
-    precio_venta:Number(p.precio)
-  }));
-
-  for(const id of Object.keys(cart)){
-
-    const p=products.find(x=>x.id===id);
-
-    if(!p)delete cart[id];
-
-    else cart[id]=Math.min(cart[id],p.stock);
-
-  }
-
-  $('catalogCount').textContent=products.length+' productos';
-
-  $('catalogProducts').innerHTML=products.length
-
-    ?products.map(p=>`
-
-      <article class="catalog-item">
-
-        ${p.imagen_url
-          ?`<img src="${esc(p.imagen_url)}"
-            alt="${esc(p.nombre)}" loading="lazy">`
-          :'<div class="image-placeholder">Sin foto</div>'
-        }
-
-        <div class="catalog-item-body">
-
-          <b>${esc(p.nombre)}</b>
-
-          <div class="catalog-price">
-            ${money(p.precio_venta)}
-          </div>
-
-          <span class="muted">${p.stock} disponibles</span>
-
-          <div class="catalog-controls">
-
-            <input aria-label="Cantidad ${esc(p.nombre)}"
-              type="number" min="1" max="${p.stock}"
-              value="1" id="qty-${p.id}">
-
-            <button class="btn" type="button"
-              data-add-cart="${p.id}">Agregar</button>
-
-          </div>
-
-        </div>
-
-      </article>
-
-    `).join('')
-
-    :'<div class="catalog-empty">No hay productos disponibles por el momento.</div>';
-
-  renderCart();
-
-}
-
-$('catalogProducts').addEventListener('click',e=>{
-
-  const id=e.target.dataset.addCart;
-
-  if(!id)return;
-
+const whatsAppLink=text=>WHATSAPP+'?text='+encodeURIComponent(text);
+const AVISO_ENCARGO='Al realizar una compra de un artículo que no hay en stock, tu pedido demorará 2 días hábiles en estar habilitado para la entrega.';
+const faltantes=(p,q)=>Math.max(0,q-Number(p.stock));
+const conEncargo=()=>Object.entries(cart).some(([id,q])=>{
   const p=products.find(x=>x.id===id);
-
-  const q=Math.max(
-    1,
-    Math.min(
-      p.stock,
-      Math.floor(Number($('qty-'+id).value||1))
-    )
-  );
-
-  cart[id]=Math.min(p.stock,(cart[id]||0)+q);
-
-  renderCart();
-
-  setCatalogMessage('Producto agregado al pedido.',true);
-
+  return p&&faltantes(p,q)>0;
 });
-
-$('cartItems').addEventListener('click',e=>{
-
-  const plus=e.target.dataset.cartPlus;
-
-  const minus=e.target.dataset.cartMinus;
-
-  if(plus){
-
-    const p=products.find(x=>x.id===plus);
-
-    cart[plus]=Math.min(p.stock,(cart[plus]||0)+1);
-
+const toastEncargo=document.createElement('div');
+toastEncargo.className='notice hidden';
+toastEncargo.setAttribute('role','status');
+toastEncargo.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(90vw,420px);z-index:1000;border-color:#92713b;color:#ffe0a0;background:#332b20;box-shadow:0 10px 28px #0008';
+document.body.append(toastEncargo);
+let toastTimer;
+const etiquetaEncargo=n=>n>0
+  ?`<div style="color:#eec46a;font-size:12px;font-weight:700;margin-top:4px">⏱ ${n} por encargo</div>`:'';
+function setCatalogMessage(text,ok=false){
+  $('catalogMessage').textContent=text;
+  $('catalogMessage').className='msg '+(ok?'ok':'error');
+  clearTimeout(toastTimer);
+  toastEncargo.classList.toggle('hidden',text!==AVISO_ENCARGO);
+  if(text===AVISO_ENCARGO){
+    toastEncargo.textContent=text;
+    toastTimer=setTimeout(()=>toastEncargo.classList.add('hidden'),6500);
   }
-
-  if(minus){
-
-    cart[minus]=(cart[minus]||0)-1;
-
-    if(cart[minus]<=0)delete cart[minus];
-
+}
+const aviso=document.createElement('div');
+aviso.className='notice hidden';
+aviso.style.cssText='margin:15px 0;border-color:#92713b;color:#ffe0a0;background:#332b20';
+aviso.innerHTML=`<b>Fabricación por encargo · 2 días hábiles</b>
+<p style="margin:7px 0">${AVISO_ENCARGO}</p>
+<label style="display:flex;align-items:flex-start;gap:8px">
+<input id="aceptaEncargo" type="checkbox" style="width:18px;flex:none;margin-top:4px">
+<span>Acepto el plazo de preparación por encargo.</span></label>`;
+$('checkoutForm').prepend(aviso);
+const acepta=$('aceptaEncargo');
+const ayuda=$('checkoutForm').querySelector('.image-help');
+ayuda.textContent='El pedido queda reservado durante 20 minutos. Las unidades disponibles se apartan del stock; las de encargo se fabrican después de confirmar el pago. Coordinamos por WhatsApp.';
+function renderCart(){
+  let total=0;
+  const entries=Object.entries(cart).filter(([id,q])=>q>0);
+  $('cartItems').innerHTML=entries.length?entries.map(([id,q])=>{
+    const p=products.find(x=>x.id===id);
+    if(!p)return '';
+    total+=Number(p.precio_venta)*q;
+    return `<div class="row">
+      <div style="min-width:0"><b>${esc(p.nombre)}</b>
+        <div class="muted">${q} × ${money(p.precio_venta)}</div>
+        ${faltantes(p,q)>0&&q>faltantes(p,q)?`<div class="muted" style="font-size:12px">${q-faltantes(p,q)} en stock</div>`:''}
+        ${etiquetaEncargo(faltantes(p,q))}
+      </div>
+      <div class="actions">
+        <button class="btn light" data-cart-minus="${id}" type="button">−</button>
+        <button class="btn light" data-cart-plus="${id}" type="button">+</button>
+      </div></div>`;
+  }).join(''):'Todavía no agregaste productos.';
+  $('cartTotal').textContent=money(total);
+  const encargo=conEncargo();
+  aviso.classList.toggle('hidden',!encargo);
+  acepta.required=encargo;
+  if(!encargo)acepta.checked=false;
+}
+async function loadPublicCatalog(){
+  $('loginScreen').classList.add('hidden');
+  $('appScreen').classList.add('hidden');
+  $('publicCatalog').classList.remove('hidden');
+  const {data,error}=await sb.rpc('catalogo_publico');
+  if(error){
+    $('catalogProducts').textContent='No se pudo cargar el catálogo: '+error.message;
+    return;
   }
-
+  products=(Array.isArray(data)?data:[]).map(p=>({...p,stock:Number(p.stock),precio_venta:Number(p.precio)}));
+  for(const id of Object.keys(cart)){
+    if(!products.some(p=>p.id===id))delete cart[id];
+  }
+  $('catalogCount').textContent=products.length+' productos';
+  $('catalogProducts').innerHTML=products.length?products.map(p=>`
+    <article class="catalog-item">
+      ${p.imagen_url?`<img src="${esc(p.imagen_url)}" alt="${esc(p.nombre)}" loading="lazy">`:'<div class="image-placeholder">Sin foto</div>'}
+      <div class="catalog-item-body">
+        <b>${esc(p.nombre)}</b>
+        <div class="catalog-price">${money(p.precio_venta)}</div>
+        <span style="font-size:12px;color:${p.stock>0?'#73d9a8':'#eec46a'};font-weight:700">
+          ${p.stock>0?'● '+p.stock+' disponibles':'● Stock: 0 · Por encargo'}
+        </span>
+        <div class="catalog-controls">
+          <input aria-label="Cantidad ${esc(p.nombre)}" type="number" min="1" step="1" value="1" id="qty-${p.id}">
+          <button class="btn" type="button" data-add-cart="${p.id}">${p.stock>0?'Agregar':'Encargar'}</button>
+        </div>
+        ${p.stock===0?'<div class="muted" style="font-size:11px">Preparación: 2 días hábiles</div>':''}
+      </div>
+    </article>`).join(''):'<div class="catalog-empty">No hay productos publicados por el momento.</div>';
   renderCart();
-
+}
+function modificarCarrito(id,delta){
+  if(reservando)return;
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const cantidad=(cart[id]||0)+delta;
+  if(!Number.isSafeInteger(cantidad)||cantidad>2147483647){
+    return setCatalogMessage('Ingresá una cantidad válida.');
+  }
+  const antes=faltantes(p,cart[id]||0);
+  if(cantidad>0)cart[id]=cantidad;
+  else delete cart[id];
+  const ahora=faltantes(p,Math.max(0,cantidad));
+  if(ahora>antes)acepta.checked=false;
+  renderCart();
+  if(delta>0&&ahora>0)setCatalogMessage(AVISO_ENCARGO,true);
+  else if(delta>0)setCatalogMessage('Producto agregado al pedido.',true);
+  else setCatalogMessage(conEncargo()?AVISO_ENCARGO:'Pedido actualizado.',true);
+}
+$('catalogProducts').addEventListener('click',e=>{
+  const id=e.target.dataset.addCart;
+  if(!id)return;
+  const q=Number($('qty-'+id).value);
+  if(!Number.isSafeInteger(q)||q<1)return setCatalogMessage('Ingresá una cantidad válida.');
+  modificarCarrito(id,q);
+});
+$('cartItems').addEventListener('click',e=>{
+  const plus=e.target.dataset.cartPlus;
+  const minus=e.target.dataset.cartMinus;
+  if(plus)modificarCarrito(plus,1);
+  if(minus)modificarCarrito(minus,-1);
 });
 
 /* RESERVAR PEDIDO */
-
 $('checkoutForm').addEventListener('submit',async e=>{
-
   e.preventDefault();
-
-  const items=Object.entries(cart)
-
-    .filter(([id,q])=>q>0)
-
-    .map(([producto_id,cantidad])=>({
-      producto_id,
-      cantidad
-    }));
-
-  if(!items.length){
-
-    return setCatalogMessage('Agregá al menos un producto.');
-
-  }
-
-  const btn=e.target.querySelector(
-    'button[type="submit"],button:not([type])'
-  );
-
+  if(reservando)return;
+  if(conEncargo()&&!acepta.checked)return setCatalogMessage('Aceptá el plazo de fabricación para continuar.');
+  const items=Object.entries(cart).filter(([id,q])=>q>0).map(([producto_id,cantidad])=>({
+    producto_id,cantidad,
+    acepta_encargo:acepta.checked&&faltantes(products.find(x=>x.id===producto_id),cantidad)>0
+  }));
+  if(!items.length)return setCatalogMessage('Agregá al menos un producto.');
+  const btn=e.target.querySelector('button[type="submit"],button:not([type])');
+  reservando=true;
   btn.disabled=true;
-
   btn.textContent='Reservando pedido…';
-
   try{
-
     const notes=$('buyerNotes').value.trim();
-
     const {data,error}=await sb.rpc('crear_pedido_web',{
-
       p_cliente_nombre:$('buyerName').value.trim(),
-
       p_cliente_contacto:$('buyerContact').value.trim(),
-
-      p_modalidad:'coordinar',
-
-      p_direccion:null,
-
-      p_notas:'Entrega o retiro a coordinar por WhatsApp'+
-        (notes?' · '+notes:''),
-
+      p_modalidad:'coordinar',p_direccion:null,
+      p_notas:'Entrega o retiro a coordinar por WhatsApp'+(notes?' · '+notes:''),
       p_items:items
-
     });
-
     if(error)throw error;
-
-    const link=whatsAppLink(
-
-      '¡Hola, ToysLab! Reservé el pedido '+data.numero+
-
-      ' por '+money(data.total)+
-
-      '. Quisiera coordinar el pago y la entrega.'
-
-    );
-
+    const encargo=Number(data.cantidad_por_encargo||0);
+    const link=whatsAppLink('¡Hola, ToysLab! Reservé el pedido '+data.numero+
+      ' por '+money(data.total)+(encargo?' (incluye '+encargo+' unidad/es por encargo)':'')+
+      '. Quisiera coordinar el pago y la entrega.');
     cart={};
-
     renderCart();
-
     $('orderSuccess').classList.remove('hidden');
-
-    $('orderSuccess').innerHTML=`
-
-      <h2>¡Pedido reservado!</h2>
-
-      <p>Tu número es:</p>
-
-      <div class="amount">${esc(data.numero)}</div>
-
+    $('orderSuccess').innerHTML=`<h2>¡Pedido reservado!</h2>
+      <p>Tu número es:</p><div class="amount">${esc(data.numero)}</div>
       <p>Total: <b>${money(data.total)}</b></p>
-
-      <p>
-
-        El stock está reservado hasta
-
-        ${new Date(data.reservado_hasta).toLocaleTimeString(
-          'es-AR',{hour:'2-digit',minute:'2-digit'}
-        )}.
-
-        Guardá este número y escribinos para coordinar
-        el pago y la entrega.
-
-      </p>
-
-      <a class="whatsapp-btn" href="${esc(link)}"
-        target="_blank" rel="noopener noreferrer">
-        Continuar por WhatsApp
-      </a>
-
-    `;
-
+      ${encargo?`<div class="notice"><b>${encargo} unidad/es por encargo.</b><br>${AVISO_ENCARGO}<br>El plazo comienza al confirmar el pago.</div>`:''}
+      <p>Tu reserva vence a las ${new Date(data.reservado_hasta).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}.
+      Guardá este número y escribinos para coordinar el pago y la entrega.</p>
+      <a class="whatsapp-btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Continuar por WhatsApp</a>`;
     setCatalogMessage('Pedido reservado correctamente.',true);
-
     $('orderSuccess').scrollIntoView({behavior:'smooth'});
-
     e.target.reset();
-
     await loadPublicCatalog();
-
   }catch(err){
-
+    acepta.checked=false;
     setCatalogMessage(err.message||String(err));
-
     await loadPublicCatalog();
-
   }finally{
-
+    reservando=false;
     btn.disabled=false;
-
     btn.textContent='Reservar pedido';
-
   }
-
 });
 
 /* CONSULTAR PEDIDO */
-
 $('openOrderLookup').onclick=()=>{
-
   $('orderLookup').classList.remove('hidden');
-
   $('orderLookup').scrollIntoView({behavior:'smooth'});
-
 };
-
-$('closeOrderLookup').onclick=()=>{
-
-  $('orderLookup').classList.add('hidden');
-
-};
-
+$('closeOrderLookup').onclick=()=>$('orderLookup').classList.add('hidden');
 $('lookupForm').addEventListener('submit',async e=>{
-
   e.preventDefault();
-
   $('lookupResult').textContent='Buscando…';
-
   const {data,error}=await sb.rpc('consultar_pedido_web',{
-
     p_numero:$('lookupNumber').value.trim(),
-
     p_contacto:$('lookupContact').value.trim()
-
   });
-
-  if(error){
-
-    $('lookupResult').textContent=error.message;
-
-    return;
-
-  }
-
+  if(error){$('lookupResult').textContent=error.message;return;}
   const states={
-
     esperando_comprobante:'Esperando comprobante',
-
     comprobante_recibido:'Comprobante recibido',
-
     preparando:'Preparando',
-
     listo:'Listo para entregar',
-
-    enviado:'Enviado',
-
-    entregado:'Entregado',
-
-    vencido:'Reserva vencida',
-
-    cancelado:'Cancelado'
-
+    enviado:'Enviado',entregado:'Entregado',
+    vencido:'Reserva vencida',cancelado:'Cancelado'
   };
-
-  $('lookupResult').innerHTML=`
-
-    <div class="card" style="margin-top:12px">
-
-      <b>${esc(data.numero)}</b>
-
-      <p>
-
-        <span class="status-chip">
-          ${esc(states[data.estado]||data.estado)}
-        </span>
-
-      </p>
-
-      <p>Total: <b>${money(data.total)}</b></p>
-
-      ${(data.items||[]).map(i=>`
-
-        <div class="row">
-
-          <span>${esc(i.nombre)} × ${i.cantidad}</span>
-
-          <b>${money(i.subtotal)}</b>
-
-        </div>
-
-      `).join('')}
-
-    </div>
-
-  `;
-
+  $('lookupResult').innerHTML=`<div class="card" style="margin-top:12px">
+    <b>${esc(data.numero)}</b>
+    <p><span class="status-chip">${esc(states[data.estado]||data.estado)}</span></p>
+    <p>Total: <b>${money(data.total)}</b></p>
+    ${(data.items||[]).map(i=>`<div class="row">
+      <span>${esc(i.nombre)} × ${i.cantidad}${etiquetaEncargo(Number(i.cantidad_por_encargo||0))}</span>
+      <b>${money(i.subtotal)}</b></div>`).join('')}
+    ${(data.items||[]).some(i=>Number(i.cantidad_por_encargo)>0)&&['esperando_comprobante','comprobante_recibido','preparando'].includes(data.estado)?`<p class="notice">${AVISO_ENCARGO}<br>El plazo comienza al confirmar el pago.</p>`:''}
+    </div>`;
 });
 
 /* ADMINISTRACIÓN DE PEDIDOS */
-
 async function loadWebOrders(){
-
   const {data,error}=await sb.rpc('listar_pedidos_web');
-
-  if(error){
-
-    $('webOrders').textContent=
-      'No se pudieron cargar los pedidos: '+error.message;
-
-    return;
-
-  }
-
+  if(error){$('webOrders').textContent='No se pudieron cargar los pedidos: '+error.message;return;}
   const orders=Array.isArray(data)?data:[];
-
   const labels={
-
     esperando_comprobante:'Esperando comprobante',
-
     comprobante_recibido:'Comprobante recibido',
-
-    preparando:'Preparando',
-
-    listo:'Listo',
-
-    enviado:'Enviado',
-
-    entregado:'Entregado'
-
+    preparando:'Preparando',listo:'Listo',
+    enviado:'Enviado',entregado:'Entregado'
   };
-
-  $('webOrders').innerHTML=orders.length
-
-    ?orders.map(o=>`
-
-      <div class="card" style="margin:12px 0;padding:16px">
-
-        <div class="sectiontitle">
-
-          <div>
-
-            <b>${esc(o.numero)} · ${esc(o.cliente_nombre)}</b>
-
-            <div class="muted">
-
-              ${new Date(o.created_at).toLocaleString('es-AR')}
-
-              · ${esc(o.cliente_contacto)}
-
-            </div>
-
-          </div>
-
-          <span class="status-chip">
-
-            ${esc(labels[o.estado]||o.estado)}
-
-          </span>
-
-        </div>
-
-        <div class="muted">
-
-          ${o.modalidad==='envio'
-            ?'Envío: '+esc(o.direccion||'')
-            :'Entrega o retiro a coordinar'}
-
-          ${o.notas?' · '+esc(o.notas):''}
-
-        </div>
-
-        ${(o.items||[]).map(i=>`
-
-          <div class="row">
-
-            <span>${esc(i.nombre)} × ${i.cantidad}</span>
-
-            <b>${money(i.precio*i.cantidad)}</b>
-
-          </div>
-
-        `).join('')}
-
-        <div class="row">
-
-          <b>Total</b>
-
-          <b>${money(o.total)}</b>
-
-        </div>
-
-        <div class="actions" style="margin-top:10px">
-
-          ${o.estado==='esperando_comprobante'
-            ?`<button class="btn light"
-              data-order-received="${o.id}">
-                Marcar comprobante recibido
-              </button>`:''}
-
-          ${o.estado==='comprobante_recibido'
-            ?`<button class="btn green"
-              data-order-paid="${o.id}">
-                Confirmar pago y registrar venta
-              </button>`:''}
-
-          ${o.estado==='preparando'
-            ?`<button class="btn light"
-              data-order-state="listo"
-              data-order-id="${o.id}">Marcar listo</button>`:''}
-
-          ${o.estado==='listo'
-            ?`
-
-              ${['envio','coordinar'].includes(o.modalidad)
-
-                ?`<button class="btn light"
-                  data-order-state="enviado"
-                  data-order-id="${o.id}">Marcar enviado</button>`:''}
-
-              <button class="btn light"
-                data-order-state="entregado"
-                data-order-id="${o.id}">Entregado</button>
-
-            `:''}
-
-          ${o.estado==='enviado'
-            ?`<button class="btn light"
-              data-order-state="entregado"
-              data-order-id="${o.id}">Entregado</button>`:''}
-
-          ${['esperando_comprobante','comprobante_recibido'].includes(o.estado)
-
-            ?`<button class="btn red"
-              data-order-state="cancelado"
-              data-order-id="${o.id}">
-                Cancelar y liberar stock
-              </button>`:''}
-
-        </div>
-
-      </div>
-
-    `).join('')
-
-    :'<p class="muted">No hay pedidos activos.</p>';
-
+  $('webOrders').innerHTML=orders.length?orders.map(o=>{
+    const fabricar=(o.items||[]).reduce((sum,i)=>sum+Number(i.cantidad_por_encargo||0),0);
+    const pendientes=['esperando_comprobante','comprobante_recibido','preparando'].includes(o.estado);
+    return `<div class="card" style="margin:12px 0;padding:16px">
+      <div class="sectiontitle"><div>
+        <b>${esc(o.numero)} · ${esc(o.cliente_nombre)}</b>
+        <div class="muted">${new Date(o.created_at).toLocaleString('es-AR')} · ${esc(o.cliente_contacto)}</div>
+      </div><span class="status-chip">${esc(labels[o.estado]||o.estado)}</span></div>
+      <div class="muted">${o.modalidad==='envio'?'Envío: '+esc(o.direccion||''):'Entrega o retiro a coordinar'}${o.notas?' · '+esc(o.notas):''}</div>
+      ${fabricar&&pendientes?`<div class="notice" style="margin:10px 0;border-color:#92713b;color:#ffe0a0;background:#332b20"><b>⚙ FABRICACIÓN POR ENCARGO</b><br>${fabricar} unidad/es · 2 días hábiles desde la confirmación del pago.</div>`:''}
+      ${(o.items||[]).map(i=>`<div class="row"><span>${esc(i.nombre)} × ${i.cantidad}
+        ${etiquetaEncargo(Number(i.cantidad_por_encargo||0))}</span>
+        <b>${money(i.precio*i.cantidad)}</b></div>`).join('')}
+      <div class="row"><b>Total</b><b>${money(o.total)}</b></div>
+      <div class="actions" style="margin-top:10px">
+      ${o.estado==='esperando_comprobante'?`<button class="btn light" data-order-received="${o.id}">Marcar comprobante recibido</button>`:''}
+      ${o.estado==='comprobante_recibido'?`<button class="btn green" data-order-paid="${o.id}">Confirmar pago y registrar venta</button>`:''}
+      ${o.estado==='preparando'?`<button class="btn light" data-order-state="listo" data-order-id="${o.id}">Marcar listo</button>`:''}
+      ${o.estado==='listo'?`${['envio','coordinar'].includes(o.modalidad)?`<button class="btn light" data-order-state="enviado" data-order-id="${o.id}">Marcar enviado</button>`:''}
+        <button class="btn light" data-order-state="entregado" data-order-id="${o.id}">Entregado</button>`:''}
+      ${o.estado==='enviado'?`<button class="btn light" data-order-state="entregado" data-order-id="${o.id}">Entregado</button>`:''}
+      ${['esperando_comprobante','comprobante_recibido'].includes(o.estado)?`<button class="btn red" data-order-state="cancelado" data-order-id="${o.id}">Cancelar y liberar stock</button>`:''}
+      </div></div>`;
+  }).join(''):'<p class="muted">No hay pedidos activos.</p>';
 }
-
 $('webOrders').addEventListener('click',async e=>{
-
-  const id=e.target.dataset.orderReceived||
-    e.target.dataset.orderPaid||
-    e.target.dataset.orderId;
-
-  if(!id)return;
-
   const b=e.target;
-
+  const id=b.dataset.orderReceived||b.dataset.orderPaid||b.dataset.orderId;
+  if(!id)return;
   b.disabled=true;
-
   try{
-
     let r;
-
-    if(b.dataset.orderReceived){
-
-      r=await sb.rpc('marcar_comprobante_pedido',{
-
-        p_pedido_id:id
-
-      });
-
-    }else if(b.dataset.orderPaid){
-
-      r=await sb.rpc('confirmar_pago_pedido',{
-
-        p_pedido_id:id
-
-      });
-
-    }else{
-
-      r=await sb.rpc('actualizar_estado_pedido',{
-
-        p_pedido_id:id,
-
-        p_estado:b.dataset.orderState
-
-      });
-
-    }
-
+    if(b.dataset.orderReceived)r=await sb.rpc('marcar_comprobante_pedido',{p_pedido_id:id});
+    else if(b.dataset.orderPaid)r=await sb.rpc('confirmar_pago_pedido',{p_pedido_id:id});
+    else r=await sb.rpc('actualizar_estado_pedido',{p_pedido_id:id,p_estado:b.dataset.orderState});
     if(r.error)throw r.error;
-
     await loadWebOrders();
-
     await loadProducts();
-
     await loadDashboard();
-
     await loadSales();
-
-  }catch(err){
-
-    alert(err.message||String(err));
-
-    b.disabled=false;
-
-  }
-
+  }catch(err){alert(err.message||String(err));b.disabled=false;}
 });
-
 $('refreshOrders').onclick=loadWebOrders;
 
 /* INICIALIZACIÓN */
