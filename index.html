@@ -514,6 +514,23 @@ th{
   .loginbox{padding:25px}
 }
 
+/* Ajuste manual de stock */
+.stock-cell{display:flex;align-items:center;gap:12px;justify-content:space-between;min-width:130px}
+.stock-edit-btn{font-size:12px;padding:8px 12px;min-height:34px;white-space:nowrap}
+.stock-dialog{width:min(440px,calc(100vw - 28px));max-height:90dvh;overflow:auto;background:#111925;color:#e9eff8;border:1px solid #304057;border-radius:18px;padding:24px;box-shadow:0 24px 90px #0009}
+.stock-dialog::backdrop{background:#03070bbd;backdrop-filter:blur(3px)}
+.stock-dialog .field{margin-bottom:13px}
+.stock-dialog .actions .btn{flex:1}
+@media(max-width:570px){.stock-dialog{padding:18px}.stock-cell{gap:8px}.stock-edit-btn{padding:7px 9px}}
+/* Organización por categorías */
+.product-header-actions{flex-wrap:wrap;justify-content:flex-end}
+.product-category-select{min-width:140px;max-width:220px;font-size:12px;padding:8px 10px}
+.catalog-categories{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.category-chip{border:1px solid #304057;background:#152030;color:#bdc9db;font-size:13px;font-weight:750;padding:9px 14px;border-radius:24px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.category-chip:hover{border-color:#4e9aff;color:white}
+.category-chip.active{background:#287eff;border-color:#287eff;color:white}
+.catalog-category-name{font-size:11px}
+@media(max-width:570px){.category-chip{font-size:12px;padding:8px 11px}.product-header-actions .btn{min-height:34px;padding:9px 10px;font-size:12px}}
 </style>
 </head>
 
@@ -637,6 +654,7 @@ th{
           <span class="muted" id="catalogCount"></span>
         </div>
 
+        <div id="catalogCategories" class="catalog-categories hidden" role="group" aria-label="Filtrar productos por categoría"></div>
         <div id="catalogProducts" class="catalog-grid">
           Cargando catálogo…
         </div>
@@ -898,10 +916,25 @@ th{
 
           <div class="sectiontitle">
             <h2>Catálogo de productos</h2>
-            <button id="showProductForm" class="btn">
-              + Agregar producto
-            </button>
+            <div class="actions product-header-actions">
+              <button id="showCategoryForm" class="btn light" type="button">+ Crear categoría</button>
+              <button id="showProductForm" class="btn">+ Agregar producto</button>
+            </div>
           </div>
+
+          <div id="categoryFormBox" class="notice hidden" style="margin-bottom:14px">
+            <form id="categoryForm">
+              <label class="field">Nombre de la categoría
+                <input id="categoryName" maxlength="60" placeholder="Ej.: Harry Potter" required>
+              </label>
+              <div class="actions">
+                <button id="categorySave" class="btn" type="submit">Crear categoría</button>
+                <button id="cancelCategory" class="btn light" type="button">Cancelar</button>
+              </div>
+              <div id="categoryMsg" class="msg" role="status"></div>
+            </form>
+          </div>
+          <div id="categoryListMsg" class="msg" role="status"></div>
 
           <div id="productFormBox" class="notice hidden">
 
@@ -924,6 +957,10 @@ th{
                   Stock inicial
                   <input id="prodStock" type="number"
                     min="0" step="1" value="0" required>
+                </label>
+
+                <label class="field">Categoría
+                  <select id="prodCategory"><option value="">Sin categoría</option></select>
                 </label>
 
               </div>
@@ -971,9 +1008,35 @@ th{
 
           </div>
 
+          <div id="stockListMsg" class="msg" role="status"></div>
           <div id="productList" class="tablewrap">
             Cargando…
           </div>
+
+          <dialog id="stockDialog" class="stock-dialog" aria-labelledby="stockDialogTitle">
+            <form id="stockForm">
+              <h2 id="stockDialogTitle" style="margin:0 0 8px">Editar stock</h2>
+              <p id="stockProductName" style="font-weight:750;margin:0 0 14px"></p>
+              <div class="notice" style="margin-bottom:15px">
+                Stock disponible actual: <b id="stockCurrent"></b>
+              </div>
+              <label class="field">Nuevo stock disponible
+                <input id="stockNew" type="number" min="0" max="2147483647" step="1" required>
+              </label>
+              <label class="field">Motivo (opcional)
+                <input id="stockReason" maxlength="250" placeholder="Ej.: ventas en feria o reposición">
+              </label>
+              <p class="muted" style="font-size:12px;line-height:1.5">
+                Ingresá las unidades disponibles para vender, sin contar las que ya estén reservadas.
+                Este ajuste no registrará una venta.
+              </p>
+              <div id="stockEditMsg" class="msg" role="status"></div>
+              <div class="actions" style="margin-top:15px">
+                <button type="submit" class="btn" id="stockSave">Guardar stock</button>
+                <button type="button" class="btn light" id="stockCancel">Cancelar</button>
+              </div>
+            </form>
+          </dialog>
 
         </div>
 
@@ -1295,6 +1358,8 @@ async function boot(p){
   $('showProductForm').classList.toggle(
     'hidden',p.rol!=='propietario'
   );
+  $('showCategoryForm').classList.toggle('hidden',p.rol!=='propietario');
+  if(p.rol!=='propietario')$('categoryFormBox').classList.add('hidden');
 
   $('dateLabel').textContent=
     new Date().toLocaleDateString('es-AR',{
@@ -1569,11 +1634,160 @@ async function uploadProductImage(file){
 }
 
 /* PRODUCTOS */
+let staffCategories=[];
+function canManageCategories(){
+  return profile?.rol==='propietario'&&!profile.debe_cambiar_password;
+}
+function categoryOptions(selected){
+  return '<option value="">Sin categoría</option>'+staffCategories.map(c=>
+    '<option value="'+esc(c.id)+'"'+(c.id===selected?' selected':'')+'>'+esc(c.nombre)+'</option>'
+  ).join('');
+}
+async function loadStaffCategories(){
+  const {data,error}=await sb.from('categorias_catalogo').select('id,nombre').order('nombre');
+  if(error)throw error;
+  staffCategories=data||[];
+  const selected=$('prodCategory').value;
+  $('prodCategory').innerHTML=categoryOptions(selected);
+}
+$('showCategoryForm').onclick=()=>{
+  if(!canManageCategories())return;
+  $('categoryFormBox').classList.toggle('hidden');
+  if(!$('categoryFormBox').classList.contains('hidden'))$('categoryName').focus();
+};
+$('cancelCategory').onclick=()=>{
+  $('categoryFormBox').classList.add('hidden');
+  $('categoryForm').reset();
+  msg('categoryMsg','');
+};
+$('categoryForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!canManageCategories())return msg('categoryMsg','Solo José puede crear categorías.');
+  const btn=$('categorySave');
+  if(btn.disabled)return;
+  const nombre=$('categoryName').value.trim().replace(/\s+/g,' ');
+  if(!nombre||nombre.length>60)return msg('categoryMsg','Ingresá un nombre de hasta 60 caracteres.');
+  if(['todas','sin categoría','sin categoria'].includes(nombre.toLocaleLowerCase('es-AR')))return msg('categoryMsg','Elegí otro nombre para la categoría.');
+  btn.disabled=true;
+  btn.textContent='Creando…';
+  try{
+    const {data,error}=await sb.from('categorias_catalogo').insert({nombre}).select('id,nombre').single();
+    if(error)throw error;
+    $('categoryForm').reset();
+    $('categoryFormBox').classList.add('hidden');
+    msg('categoryListMsg','Categoría «'+nombre+'» creada. Ya podés asignar productos.',true);
+    await loadProducts();
+    if(!$('productFormBox').classList.contains('hidden'))$('prodCategory').value=data.id;
+  }catch(error){
+    msg($('categoryFormBox').classList.contains('hidden')?'categoryListMsg':'categoryMsg',error.code==='23505'?'Ya existe una categoría con ese nombre.':error.message||String(error));
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Crear categoría';
+  }
+});
+$('productList').addEventListener('change',async e=>{
+  const select=e.target;
+  const id=select.dataset.productCategory;
+  if(!id||!canManageCategories())return;
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const old=p.categoria_id||'';
+  const nuevo=select.value;
+  if(nuevo===old)return;
+  select.disabled=true;
+  msg('categoryListMsg','Guardando categoría…');
+  try{
+    const {error}=await sb.rpc('asignar_categoria_producto',{p_producto_id:id,p_categoria_id:nuevo||null});
+    if(error)throw error;
+    const current=products.find(x=>x.id===id);
+    if(current)current.categoria_id=nuevo||null;
+    msg('categoryListMsg','Categoría actualizada: '+p.nombre,true);
+    const visible=$('productList').querySelector('[data-product-category="'+id+'"]');
+    if(visible)visible.value=nuevo;
+  }catch(error){
+    select.value=old;
+    msg('categoryListMsg',error.message||String(error));
+  }finally{
+    select.disabled=false;
+  }
+});
+let stockEdit=null;
+function openStockEditor(producto){
+  if(!['propietario','vendedor'].includes(profile?.rol)||profile.debe_cambiar_password)return;
+  stockEdit={id:producto.id,prev:Number(producto.stock)};
+  $('stockProductName').textContent=producto.nombre;
+  $('stockCurrent').textContent=stockEdit.prev;
+  $('stockNew').value=stockEdit.prev;
+  $('stockReason').value='';
+  msg('stockEditMsg','');
+  $('stockDialog').showModal();
+  $('stockNew').focus();
+  $('stockNew').select();
+}
+$('productList').addEventListener('click',e=>{
+  const button=e.target.closest('[data-edit-stock]');
+  if(!button)return;
+  const p=products.find(x=>x.id===button.dataset.editStock);
+  if(p)openStockEditor(p);
+});
+$('stockCancel').onclick=()=>$('stockDialog').close();
+$('stockDialog').addEventListener('cancel',e=>{
+  if($('stockSave').disabled)e.preventDefault();
+});
+$('stockDialog').addEventListener('close',()=>{stockEdit=null;});
+$('stockForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!stockEdit||$('stockSave').disabled)return;
+  if(!['propietario','vendedor'].includes(profile?.rol)||profile.debe_cambiar_password){
+    return msg('stockEditMsg','No tenés permiso para ajustar el stock.');
+  }
+  const raw=$('stockNew').value;
+  const qty=Number(raw);
+  if(raw.trim()===''||!Number.isInteger(qty)||qty<0||qty>2147483647){
+    return msg('stockEditMsg','Ingresá una cantidad entera válida, sin valores negativos.');
+  }
+  const save=$('stockSave');
+  const cancel=$('stockCancel');
+  save.disabled=true;
+  cancel.disabled=true;
+  save.textContent='Guardando…';
+  msg('stockEditMsg','');
+  try{
+    const {data,error}=await sb.rpc('ajustar_stock_manual',{
+      p_producto_id:stockEdit.id,
+      p_stock_anterior:stockEdit.prev,
+      p_stock_nuevo:qty,
+      p_motivo:$('stockReason').value.trim()||null
+    });
+    if(error)throw error;
+    if(!data?.ok){
+      stockEdit.prev=Number(data.stock_actual);
+      $('stockCurrent').textContent=stockEdit.prev;
+      $('stockNew').value=stockEdit.prev;
+      msg('stockEditMsg',data.mensaje||'El stock cambió. Volvé a ingresar la cantidad.');
+      await loadProducts();
+      $('stockNew').focus();
+      $('stockNew').select();
+      return;
+    }
+    $('stockDialog').close();
+    msg('stockListMsg','Stock actualizado correctamente.',true);
+    await loadProducts();
+  }catch(error){
+    if($('stockDialog').open)msg('stockEditMsg',error.message||String(error));
+    else msg('stockListMsg','El cambio se guardó, pero no pudimos actualizar la lista. Recargá la página.');
+  }finally{
+    save.disabled=false;
+    cancel.disabled=false;
+    save.textContent='Guardar stock';
+  }
+});
 
 async function loadProducts(){
 
+  await loadStaffCategories();
   const {data,error}=await sb.from('productos')
-    .select('id,nombre,precio_venta,stock,propietario_id,activo,imagen_url')
+    .select('id,nombre,precio_venta,stock,propietario_id,activo,imagen_url,categoria_id')
     .eq('activo',true)
     .order('nombre');
 
@@ -1582,15 +1796,21 @@ async function loadProducts(){
   products=data||[];
 
   $('productList').innerHTML=products.length
-    ?'<table><thead><tr><th>Foto</th><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead><tbody>'+
+    ?'<table><thead><tr><th>Foto</th><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th></tr></thead><tbody>'+
       products.map(p=>
         '<tr><td>'+
         (p.imagen_url
           ?'<img class="product-thumb" src="'+esc(p.imagen_url)+'" alt="'+esc(p.nombre)+'" loading="lazy">'
           :'<div class="product-thumb image-placeholder">Sin foto</div>')+
         '</td><td><b>'+esc(p.nombre)+'</b></td>'+
+        '<td>'+(canManageCategories()
+          ?'<select class="product-category-select" data-product-category="'+esc(p.id)+'" aria-label="Categoría de '+esc(p.nombre)+'">'+categoryOptions(p.categoria_id)+'</select>'
+          :'<span class="muted">'+esc(staffCategories.find(c=>c.id===p.categoria_id)?.nombre||'Sin categoría')+'</span>')+'</td>'+
         '<td>'+money(p.precio_venta)+'</td>'+
-        '<td>'+p.stock+'</td></tr>'
+        '<td><div class="stock-cell"><b>'+Number(p.stock)+'</b>'+
+        (['propietario','vendedor'].includes(profile?.rol)&&!profile.debe_cambiar_password
+          ?'<button type="button" class="btn light stock-edit-btn" data-edit-stock="'+esc(p.id)+'" aria-label="Editar stock de '+esc(p.nombre)+'">Editar stock</button>':'')+
+        '</div></td></tr>'
       ).join('')+
       '</tbody></table>'
     :'<p class="muted">Todavía no hay productos cargados.</p>';
@@ -1654,6 +1874,7 @@ $('productForm').addEventListener('submit',async e=>{
       nombre:$('prodName').value.trim(),
       precio_venta:Number($('prodPrice').value),
       stock:Number($('prodStock').value),
+      categoria_id:$('prodCategory').value||null,
       propietario_id:user.id,
       imagen_url:imageUrl
     };
@@ -1988,6 +2209,7 @@ $('withdrawList').addEventListener('click',async e=>{
 /* CATÁLOGO PÚBLICO */
 let cart={};
 let reservando=false;
+let catalogCategory='all';
 const isCatalog=new URLSearchParams(location.search).get('admin')!=='1';
 const WHATSAPP='https://wa.me/5492994630599';
 const whatsAppLink=text=>WHATSAPP+'?text='+encodeURIComponent(text);
@@ -2064,12 +2286,39 @@ async function loadPublicCatalog(){
   for(const id of Object.keys(cart)){
     if(!products.some(p=>p.id===id))delete cart[id];
   }
-  $('catalogCount').textContent=products.length+' productos';
-  $('catalogProducts').innerHTML=products.length?products.map(p=>`
+  renderCatalogCategories();
+  renderCatalogProducts();
+  renderCart();
+}
+function renderCatalogCategories(){
+  const map=new Map();
+  for(const p of products){
+    if(p.categoria_id&&p.categoria_nombre)map.set(p.categoria_id,p.categoria_nombre);
+  }
+  const categories=[['all','Todas'],...Array.from(map).sort((a,b)=>a[1].localeCompare(b[1],'es'))];
+  if(products.some(p=>!p.categoria_id))categories.push(['none','Sin categoría']);
+  if(!categories.some(c=>c[0]===catalogCategory))catalogCategory='all';
+  $('catalogCategories').classList.toggle('hidden',map.size===0);
+  $('catalogCategories').innerHTML=categories.map(([id,nombre])=>
+    '<button type="button" class="category-chip'+(catalogCategory===id?' active':'')+'" aria-pressed="'+(catalogCategory===id)+'" data-catalog-category="'+esc(id)+'">'+esc(nombre)+'</button>'
+  ).join('');
+}
+$('catalogCategories').addEventListener('click',e=>{
+  const b=e.target.closest('[data-catalog-category]');
+  if(!b)return;
+  catalogCategory=b.dataset.catalogCategory;
+  renderCatalogCategories();
+  renderCatalogProducts();
+});
+function renderCatalogProducts(){
+  const visible=products.filter(p=>catalogCategory==='all'||(catalogCategory==='none'?!p.categoria_id:p.categoria_id===catalogCategory));
+  $('catalogCount').textContent=visible.length+' '+(visible.length===1?'producto':'productos');
+  $('catalogProducts').innerHTML=visible.length?visible.map(p=>`
     <article class="catalog-item">
       ${p.imagen_url?`<img src="${esc(p.imagen_url)}" alt="${esc(p.nombre)}" loading="lazy">`:'<div class="image-placeholder">Sin foto</div>'}
       <div class="catalog-item-body">
         <b>${esc(p.nombre)}</b>
+        ${p.categoria_nombre?'<span class="muted catalog-category-name">'+esc(p.categoria_nombre)+'</span>':''}
         <div class="catalog-price">${money(p.precio_venta)}</div>
         <span style="font-size:12px;color:${p.stock>0?'#73d9a8':'#eec46a'};font-weight:700">
           ${p.stock>0?'● '+p.stock+' disponibles':'● Stock: 0 · Por encargo'}
@@ -2080,8 +2329,7 @@ async function loadPublicCatalog(){
         </div>
         ${p.stock===0?'<div class="muted" style="font-size:11px">Preparación: 2 días hábiles</div>':''}
       </div>
-    </article>`).join(''):'<div class="catalog-empty">No hay productos publicados por el momento.</div>';
-  renderCart();
+    </article>`).join(''):'<div class="catalog-empty">No hay productos publicados en esta categoría.</div>';
 }
 function modificarCarrito(id,delta){
   if(reservando)return;
