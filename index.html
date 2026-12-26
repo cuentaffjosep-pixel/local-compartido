@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080c14">
 <title>ToysLab | Figuras y coleccionables</title>
+<link rel="icon" type="image/png" href="https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyrex-mascota-93d85abe614c4f9c.png">
+
 <style>
 :root{
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -16,9 +18,8 @@
   --line:#253247;
   --muted:#96a6bd;
   --blue:#287eff;
-  --green:#23c983;
+  --green:#23c983
 }
-
 *{box-sizing:border-box}
 body{margin:0;min-width:300px;background:var(--bg)}
 button,input,select,textarea{font:inherit}
@@ -32,21 +33,69 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .error{color:#ff8895}
 .ok{color:#5de6a6}
 
-.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:none
+}
+
 .brand-mark{
-  width:44px;height:44px;display:grid;place-items:center;
-  background:#287eff;border-radius:13px;color:white;
-  font-size:19px;letter-spacing:-2px;font-weight:950;
-  box-shadow:0 8px 25px #287eff32
+  width:76px;
+  height:76px;
+  display:block;
+  flex:none;
+  object-fit:contain;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+  clip-path:polygon(
+    49.2% 0%,51% 0%,53.9% 1.2%,
+    59.1% 5.9%,62.2% 5.8%,65.6% 7%,
+    67.7% 8.9%,69.2% 11.6%,72.5% 12.2%,
+    75.5% 14.5%,76.9% 17.1%,77.5% 20.5%,
+    77.2% 24.9%,76.1% 27.6%,78.8% 28.2%,
+    80.3% 29.8%,81% 32.2%,80.9% 34.1%,
+    83% 35.5%,84.5% 38.2%,85% 42.9%,
+    88.9% 43.9%,91.2% 47%,94.6% 47.7%,
+    96.9% 50.5%,97.2% 53.6%,96.6% 55.2%,
+    97.6% 57.2%,98% 60.7%,96.1% 65.4%,
+    98.3% 68.2%,98.8% 72.1%,97.5% 76.2%,
+    95.1% 79.1%,92.3% 81.3%,87.6% 83.2%,
+    86.8% 87.4%,83.6% 90.6%,80.9% 91.6%,
+    78.1% 91.3%,76% 93.3%,73.1% 94.2%,
+    70.7% 94.1%,68.1% 92.9%,68.4% 96.4%,
+    67.7% 97.2%,62.9% 94.1%,60.8% 96.1%,
+    58% 97%,54.8% 96.6%,52.3% 95%,
+    49.2% 99.6%,48% 100%,45% 95.9%,
+    42.4% 97.6%,38.5% 98%,34.6% 96.5%,
+    33% 94.2%,29.2% 97.6%,28.3% 97.6%,
+    27.7% 96.8%,27.9% 94.9%,24.1% 95.2%,
+    21.2% 93.8%,19.4% 91.4%,19.2% 89%,
+    12.9% 90.9%,12.5% 89.7%,14.4% 85.9%,
+    8.4% 88.2%,5.8% 87.5%,4.4% 85.2%,
+    5.8% 70.2%,3.4% 70.4%,2% 69.8%,
+    0.7% 68.1%,0.5% 66.2%,1.6% 59.5%,
+    2.6% 58.1%,4.9% 56.9%,4.2% 53.3%,
+    5.1% 50.8%,7.8% 48.1%,12.2% 46.8%,
+    12% 44.6%,4.5% 41.2%,4% 40.4%,
+    4.2% 39.2%,12.4% 35%,13.7% 27.1%,
+    14.4% 26%,16.1% 26.3%,22.6% 31.5%,
+    23.6% 28.2%,27.7% 24.8%,24.9% 20%,
+    24.9% 17.8%,25.8% 16%,29.2% 13.9%,
+    34.1% 13.1%,34.1% 8.9%,34.9% 6.5%,
+    36.6% 4.5%,40.1% 4%,44.8% 5.5%,
+    46.6% 1.8%
+  )
 }
-.logo-name{
-  font-size:23px;font-weight:950;letter-spacing:-1.5px;
-  line-height:1;color:#fff
-}
-.logo-name span{color:#59a3ff}
+
 .logo small{
-  display:block;font-size:9px;color:#9cabc1;
-  letter-spacing:1.6px;margin-top:5px;font-weight:650
+  display:block;
+  font-size:10px;
+  color:#9cabc1;
+  letter-spacing:1.4px;
+  font-weight:700;
+  line-height:1.5
 }
 
 .btn,.whatsapp-btn{
@@ -91,8 +140,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .row:last-child{border-bottom:0}
 .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill,.status-chip{
-  display:inline-block;padding:7px 11px;border-radius:99px;
-  background:#1b3559;color:#a6ceff;font-size:11px;
+  display:inline-block;padding:7px 11px;
+  border-radius:99px;background:#1b3559;
+  color:#a6ceff;font-size:11px;
   font-weight:750;white-space:nowrap
 }
 .field{
@@ -148,8 +198,8 @@ th{
 }
 .image-preview{margin-top:12px}
 .image-preview img{
-  max-width:200px;max-height:170px;object-fit:contain;
-  border-radius:10px
+  max-width:200px;max-height:170px;
+  object-fit:contain;border-radius:10px
 }
 .sale-preview{
   display:flex;align-items:center;gap:13px;
@@ -162,7 +212,7 @@ th{
 .sale-preview-info{display:grid;gap:5px;font-size:13px}
 .sale-preview-info span{color:var(--muted)}
 
-/* CATÁLOGO PREMIUM */
+/* CATÁLOGO TOYSLAB */
 
 .catalog-wrap{
   min-height:100vh;background:#080c14;
@@ -171,7 +221,7 @@ th{
 .catalog-inner{max-width:1350px;margin:auto}
 .catalog-top{
   display:flex;justify-content:space-between;align-items:center;
-  gap:20px;padding:24px 0;border-bottom:1px solid #232d40
+  gap:20px;padding:16px 0;border-bottom:1px solid #232d40
 }
 .catalog-top-actions{
   display:flex;align-items:center;justify-content:flex-end;
@@ -179,15 +229,17 @@ th{
 }
 .staff-link{font-size:12px;color:#a6b7d0}
 .staff-link:hover{color:#65a8ff}
+
 .catalog-hero{
   position:relative;min-height:360px;
   display:grid;grid-template-columns:1.2fr .8fr;
   align-items:center;gap:30px;overflow:hidden;
   margin:25px 0 28px;border:1px solid #2b4061;
-  border-radius:22px;padding:46px 48px;
+  border-radius:22px;padding:35px 48px;
   background:radial-gradient(ellipse at 90% 38%,
     #184b91 0%,#111d33 45%,#0d1424 75%)
 }
+
 .hero-copy{position:relative;z-index:1}
 .catalog-hero h1{
   font-size:clamp(34px,4.4vw,62px);
@@ -221,18 +273,20 @@ th{
   bottom:4%;background:#287eff54;filter:blur(25px);
   border-radius:100%;z-index:-1
 }
-.hero-monogram{
-  font-size:clamp(90px,14vw,190px);
-  line-height:1;letter-spacing:-.12em;font-weight:950;
-  background:linear-gradient(140deg,#fff,#438df8 55%,#214571);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;padding-right:.12em
+
+/* TOYREX SIN FONDO */
+
+.hero-art .toyrex-mascot{
+  width:100%;
+  height:350px;
+  max-height:none;
+  object-fit:contain;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  filter:drop-shadow(0 16px 20px #0007)
 }
-.hero-art img{
-  width:100%;max-height:330px;object-fit:contain;
-  filter:drop-shadow(0 18px 18px #0006);
-  border-radius:18px
-}
+
 .catalog-layout{
   display:grid;grid-template-columns:minmax(0,1fr) 330px;
   gap:24px;align-items:start
@@ -308,6 +362,9 @@ th{
   background:#0c1320;border-right:1px solid var(--line);
   padding:26px 18px;gap:30px
 }
+.side .brand-mark{
+  width:80px;height:80px
+}
 .nav{display:grid;gap:7px}
 .nav button{
   border:1px solid transparent;background:transparent;
@@ -319,8 +376,14 @@ th{
   color:white;background:#163667;
   border-color:#275eae;box-shadow:inset 3px 0 #4d97ff
 }
-.sidefoot{margin-top:auto;color:#8295af;font-size:12px;line-height:1.55}
-.main{width:100%;min-width:0;max-width:1560px;margin:auto;padding:33px}
+.sidefoot{
+  margin-top:auto;color:#8295af;
+  font-size:12px;line-height:1.55
+}
+.main{
+  width:100%;min-width:0;max-width:1560px;
+  margin:auto;padding:33px
+}
 .head{
   display:flex;justify-content:space-between;align-items:center;
   gap:16px;margin-bottom:27px;flex-wrap:wrap
@@ -360,7 +423,13 @@ th{
   max-width:430px;width:100%;padding:35px;
   box-shadow:0 24px 70px #0005
 }
-.loginbox .logo{margin-bottom:26px}
+.loginbox .logo{
+  margin-bottom:26px;
+  flex-direction:column;
+  text-align:center;
+  gap:10px
+}
+.loginbox .brand-mark{width:150px;height:150px}
 .loginbox .btn{width:100%;margin-top:6px}
 .back-link{
   display:block;text-align:center;margin-top:20px;
@@ -372,45 +441,65 @@ th{
   .two{grid-template-columns:1fr}
   .main{padding:25px}
   .catalog-layout{grid-template-columns:minmax(0,1fr) 300px}
-  .catalog-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  .catalog-grid{
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr))
+  }
 }
+
 @media(max-width:840px){
   .catalog-layout{grid-template-columns:1fr}
   .catalog-cart{position:static}
   .catalog-hero{padding:28px;gap:16px;min-height:270px}
   .hero-art{min-height:200px}
-  .hero-art img{max-height:220px}
+  .hero-art .toyrex-mascot{height:260px}
   .shell{display:block}
-  .side{position:static;width:100%;height:auto;padding:15px 18px;gap:15px}
+  .side{
+    position:static;width:100%;height:auto;
+    padding:15px 18px;gap:15px
+  }
   .nav{display:flex;overflow-x:auto;padding-bottom:3px}
   .nav button{width:auto;white-space:nowrap;padding:11px 13px}
   .sidefoot{display:none}
   .main{padding:20px}
 }
+
 @media(max-width:570px){
   .catalog-wrap{padding:0 14px 32px}
   .catalog-top{padding:17px 0;gap:10px}
   .catalog-top .logo small{display:none}
-  .catalog-top .brand-mark{width:36px;height:36px;font-size:16px}
-  .catalog-top .logo-name{font-size:20px}
+  .catalog-top .brand-mark{width:65px;height:65px}
+  .catalog-top .logo>div{display:none}
   .catalog-top-actions{gap:7px}
-  .catalog-top-actions .btn{padding:9px;font-size:11px;min-height:36px}
+  .catalog-top-actions .btn{
+    padding:9px;font-size:11px;min-height:36px
+  }
   .staff-link{font-size:11px}
   .catalog-hero{
     grid-template-columns:1fr;padding:24px 20px;
     min-height:0;margin:18px 0 22px
   }
-  .hero-art{display:none}
-  .catalog-hero h1{font-size:clamp(31px,9vw,43px);letter-spacing:-1.4px}
+  .hero-art{display:grid;order:-1;min-height:0}
+  .hero-art .toyrex-mascot{height:220px}
+  .catalog-hero h1{
+    font-size:clamp(31px,9vw,43px);letter-spacing:-1.4px
+  }
   .catalog-hero p{font-size:14px}
-  .hero-cta .btn,.hero-cta .whatsapp-btn{width:100%;font-size:13px}
-  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .catalog-item>img,.catalog-item>.image-placeholder{height:155px!important;padding:6px}
+  .hero-cta .btn,.hero-cta .whatsapp-btn{
+    width:100%;font-size:13px
+  }
+  .catalog-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:10px
+  }
+  .catalog-item>img,.catalog-item>.image-placeholder{
+    height:155px!important;padding:6px
+  }
   .catalog-item-body{padding:11px;gap:7px}
   .catalog-item-body>b{font-size:13px}
   .catalog-price{font-size:18px}
   .catalog-controls{gap:5px}
-  .catalog-controls input{width:43px;padding:9px 4px;font-size:12px}
+  .catalog-controls input{
+    width:43px;padding:9px 4px;font-size:12px
+  }
   .catalog-controls .btn{padding:8px 6px;font-size:12px}
   .card{padding:16px}
   .sectiontitle h2,h2{font-size:17px}
@@ -424,39 +513,52 @@ th{
   .formgrid{grid-template-columns:1fr}
   .loginbox{padding:25px}
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+<!-- INICIO DE SESIÓN -->
 
 <div id="loginScreen" class="loginwrap hidden">
   <div class="card loginbox">
+
     <div class="logo">
-      <span class="brand-mark">TL</span>
+      <img class="brand-mark"
+        src="https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyslab-toyrex-7d9f2e3ab8174c8e.webp"
+        alt="ToysLab" width="76" height="76">
       <div>
-        <div class="logo-name">TOYS<span>LAB</span></div>
         <small>SISTEMA DE GESTIÓN</small>
       </div>
     </div>
 
-    <p class="muted">Ingresá con tu usuario y contraseña.</p>
+    <p class="muted">
+      Ingresá con tu usuario y contraseña.
+    </p>
 
     <form id="loginForm">
+
       <label class="field">
         Usuario
         <input id="username" autocomplete="username" required>
       </label>
+
       <label class="field">
         Contraseña
         <input id="password" type="password"
           autocomplete="current-password" required>
       </label>
+
       <button class="btn">Ingresar</button>
       <div id="loginMsg" class="msg error"></div>
-      <a href="?catalogo=1" class="back-link">Volver al catálogo</a>
+
+      <a href="?catalogo=1" class="back-link">
+        Volver al catálogo
+      </a>
+
     </form>
+
   </div>
 </div>
 
@@ -466,46 +568,62 @@ th{
   <div class="catalog-inner">
 
     <header class="catalog-top">
+
       <div class="logo">
-        <span class="brand-mark">TL</span>
+        <img class="brand-mark"
+          src="https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyslab-toyrex-7d9f2e3ab8174c8e.webp"
+          alt="ToysLab" width="76" height="76">
         <div>
-          <div class="logo-name">TOYS<span>LAB</span></div>
           <small>FIGURAS & COLECCIONABLES</small>
         </div>
       </div>
+
       <div class="catalog-top-actions">
         <button class="btn light" id="openOrderLookup">
           Consultar pedido
         </button>
         <a class="staff-link" href="?admin=1">Acceso personal</a>
       </div>
+
     </header>
 
     <section class="catalog-hero">
+
       <div class="hero-copy">
         <h1>
           Tu próxima figura.
           <br>
           <span>Tu próxima colección.</span>
         </h1>
+
         <p>
           Figuras, juguetes y piezas únicas. Elegí tus favoritos
           o consultanos por un diseño personalizado.
         </p>
+
         <div class="hero-cta">
-          <a href="#catalogProducts" class="btn">Ver colección</a>
+
+          <a href="#catalogProducts" class="btn">
+            Ver colección
+          </a>
+
           <a class="whatsapp-btn"
              href="https://wa.me/5492994630599?text=Hola%20ToysLab%21%20Quiero%20consultar%20por%20un%20pedido%20personalizado."
              target="_blank" rel="noopener noreferrer">
             Quiero consultar por pedido personalizado
           </a>
+
         </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <span id="heroMonogram" class="hero-monogram">TL</span>
-        <img id="heroImage" class="hidden" alt="">
+      <div class="hero-art">
+        <img class="toyrex-mascot"
+          src="https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyrex-mascota-93d85abe614c4f9c.png"
+          alt="Toyrex, mascota oficial de ToysLab"
+          width="1147" height="1372"
+          fetchpriority="high">
       </div>
+
     </section>
 
     <div id="catalogMessage" class="msg"></div>
@@ -513,16 +631,20 @@ th{
     <div class="catalog-layout">
 
       <div>
+
         <div class="sectiontitle">
           <h2>Nuestra colección</h2>
           <span class="muted" id="catalogCount"></span>
         </div>
+
         <div id="catalogProducts" class="catalog-grid">
           Cargando catálogo…
         </div>
+
       </div>
 
       <aside class="card catalog-cart">
+
         <h2>Tu pedido</h2>
 
         <div id="cartItems" class="muted" style="margin-top:17px">
@@ -535,10 +657,12 @@ th{
         </div>
 
         <form id="checkoutForm">
+
           <label class="field">
             Nombre
             <input id="buyerName" required maxlength="100">
           </label>
+
           <label class="field">
             WhatsApp o contacto
             <input id="buyerContact" required
@@ -553,7 +677,8 @@ th{
 
           <label class="field">
             Notas
-            <textarea id="buyerNotes" rows="2" maxlength="500"></textarea>
+            <textarea id="buyerNotes" rows="2"
+              maxlength="500"></textarea>
           </label>
 
           <button class="btn" style="width:100%">
@@ -565,7 +690,9 @@ th{
             Luego escribinos por WhatsApp para coordinar
             el pago y la entrega.
           </div>
+
         </form>
+
       </aside>
 
     </div>
@@ -575,22 +702,30 @@ th{
 
       <div class="sectiontitle">
         <h2>Consultar estado del pedido</h2>
-        <button class="btn light" id="closeOrderLookup">Cerrar</button>
+        <button class="btn light" id="closeOrderLookup">
+          Cerrar
+        </button>
       </div>
 
       <form id="lookupForm">
+
         <label class="field">
           Número de pedido
-          <input id="lookupNumber" placeholder="TL-000001" required>
+          <input id="lookupNumber"
+            placeholder="TL-000001" required>
         </label>
+
         <label class="field">
           Contacto usado al comprar
           <input id="lookupContact" required>
         </label>
+
         <button class="btn">Consultar</button>
+
       </form>
 
       <div id="lookupResult" class="msg"></div>
+
     </section>
 
     <div id="orderSuccess" class="card hidden"
@@ -603,6 +738,7 @@ th{
         Contacto por WhatsApp
       </a>
     </footer>
+
   </div>
 </div>
 
@@ -611,65 +747,91 @@ th{
 <div id="appScreen" class="shell hidden">
 
   <aside class="side">
+
     <div class="logo">
-      <span class="brand-mark">TL</span>
+      <img class="brand-mark"
+        src="https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyslab-toyrex-7d9f2e3ab8174c8e.webp"
+        alt="ToysLab" width="76" height="76">
       <div>
-        <div class="logo-name">TOYS<span>LAB</span></div>
         <small>GESTIÓN COMERCIAL</small>
       </div>
     </div>
 
     <nav id="nav" class="nav">
-      <button class="active" data-page="inicio">▦ &nbsp; Resumen</button>
-      <button data-page="ventas">＋ &nbsp; Nueva venta</button>
-      <button data-page="productos">▤ &nbsp; Productos</button>
-      <button data-page="retiros">⇄ &nbsp; Retiros</button>
-      <button data-page="pedidos">▣ &nbsp; Pedidos web</button>
+      <button class="active" data-page="inicio">
+        ▦ &nbsp; Resumen
+      </button>
+      <button data-page="ventas">
+        ＋ &nbsp; Nueva venta
+      </button>
+      <button data-page="productos">
+        ▤ &nbsp; Productos
+      </button>
+      <button data-page="retiros">
+        ⇄ &nbsp; Retiros
+      </button>
+      <button data-page="pedidos">
+        ▣ &nbsp; Pedidos web
+      </button>
     </nav>
 
     <div class="sidefoot">
       Sistema interno<br>José · Luciano
     </div>
+
   </aside>
 
   <main class="main">
 
     <header class="head">
+
       <div>
         <div class="muted" id="dateLabel"></div>
         <h1 id="pageTitle">Resumen general</h1>
       </div>
+
       <div class="actions">
         <span class="pill" id="userPill"></span>
-        <a class="btn light" href="?catalogo=1" target="_blank">
-          Ver catálogo
-        </a>
+        <a class="btn light" href="?catalogo=1"
+          target="_blank">Ver catálogo</a>
         <button id="logout" class="btn light">Salir</button>
       </div>
+
     </header>
 
     <!-- CAMBIO DE CONTRASEÑA -->
 
     <div id="forceBox" class="card hidden">
+
       <h2>Actualizá tu contraseña</h2>
+
       <p class="muted">
         Es obligatorio cambiar la contraseña inicial para continuar.
       </p>
 
       <form id="changeForm">
+
         <div class="formgrid">
+
           <label class="field">
             Nueva contraseña
-            <input id="newPass" type="password" minlength="8" required>
+            <input id="newPass" type="password"
+              minlength="8" required>
           </label>
+
           <label class="field">
             Repetir contraseña
-            <input id="newPass2" type="password" minlength="8" required>
+            <input id="newPass2" type="password"
+              minlength="8" required>
           </label>
+
         </div>
+
         <button class="btn">Guardar contraseña</button>
         <div id="changeMsg" class="msg"></div>
+
       </form>
+
     </div>
 
     <div id="appContent">
@@ -679,39 +841,51 @@ th{
       <section id="page-inicio">
 
         <div class="cards">
+
           <div class="card">
             <div class="kicker">VENTAS DE HOY</div>
             <div id="kToday" class="amount">$0</div>
           </div>
+
           <div class="card">
             <div class="kicker">IMPORTE COBRADO</div>
             <div id="kPaid" class="amount">$0</div>
           </div>
+
           <div class="card">
             <div class="kicker">OPERACIONES DE HOY</div>
             <div id="kCount" class="amount">0</div>
           </div>
+
           <div class="card">
             <div class="kicker">FONDO FIJO</div>
             <div class="amount">$40.000</div>
           </div>
+
         </div>
 
         <div class="two">
+
           <div class="card">
             <div class="sectiontitle">
               <h2>Ventas recientes</h2>
             </div>
-            <div id="recentSales" class="muted">Cargando…</div>
+            <div id="recentSales" class="muted">
+              Cargando…
+            </div>
           </div>
 
           <div class="card">
+
             <h2>Ventas por vendedor</h2>
             <div id="sellerTotals"></div>
+
             <p class="muted">
               Ventas de hoy según quién registró cada operación.
             </p>
+
           </div>
+
         </div>
 
       </section>
@@ -719,6 +893,7 @@ th{
       <!-- PRODUCTOS -->
 
       <section id="page-productos" class="hidden">
+
         <div class="card">
 
           <div class="sectiontitle">
@@ -731,6 +906,7 @@ th{
           <div id="productFormBox" class="notice hidden">
 
             <form id="productForm">
+
               <div class="formgrid">
 
                 <label class="field">
@@ -764,40 +940,53 @@ th{
                   Formatos JPG, PNG o WEBP. Máximo 5 MB.
                 </div>
 
-                <div id="imagePreview" class="image-preview hidden">
+                <div id="imagePreview"
+                  class="image-preview hidden">
+
                   <img id="imagePreviewImg" alt="Vista previa">
+
                   <div>
                     <button type="button" id="removeImage"
                       class="btn light">Quitar foto</button>
                   </div>
+
                 </div>
 
               </div>
 
               <div class="actions">
+
                 <button id="saveProductBtn" class="btn">
                   Guardar producto
                 </button>
-                <button type="button" id="cancelProduct" class="btn light">
-                  Cancelar
-                </button>
+
+                <button type="button" id="cancelProduct"
+                  class="btn light">Cancelar</button>
+
               </div>
 
               <div id="prodMsg" class="msg"></div>
+
             </form>
 
           </div>
 
-          <div id="productList" class="tablewrap">Cargando…</div>
+          <div id="productList" class="tablewrap">
+            Cargando…
+          </div>
+
         </div>
+
       </section>
 
       <!-- NUEVA VENTA -->
 
       <section id="page-ventas" class="hidden">
+
         <div class="two">
 
           <div class="card">
+
             <h2>Registrar nueva venta</h2>
 
             <form id="saleForm">
@@ -811,6 +1000,7 @@ th{
                 class="sale-preview hidden"></div>
 
               <div class="formgrid">
+
                 <label class="field">
                   Cantidad
                   <input id="saleQty" type="number"
@@ -822,6 +1012,7 @@ th{
                   <input id="saleDiscount" type="number"
                     min="0" step=".01" value="0">
                 </label>
+
               </div>
 
               <label class="field">
@@ -835,7 +1026,8 @@ th{
 
               <label class="field">
                 Importe cobrado ($)
-                <input id="salePaid" type="number" min="0" step=".01"
+                <input id="salePaid" type="number"
+                  min="0" step=".01"
                   placeholder="Igual al total si no hay diferencia">
               </label>
 
@@ -848,12 +1040,15 @@ th{
                 El vendedor se registra automáticamente.
               </div>
 
-              <p class="total" id="saleTotal">Total: $0</p>
+              <p class="total" id="saleTotal">
+                Total: $0
+              </p>
 
               <button class="btn">Registrar venta</button>
               <div id="saleMsg" class="msg"></div>
 
             </form>
+
           </div>
 
           <div class="card">
@@ -862,6 +1057,7 @@ th{
           </div>
 
         </div>
+
       </section>
 
       <!-- PEDIDOS WEB -->
@@ -869,11 +1065,15 @@ th{
       <section id="page-pedidos" class="hidden">
 
         <div class="card">
+
           <div class="sectiontitle">
+
             <h2>Pedidos de la tienda online</h2>
+
             <button id="refreshOrders" class="btn light">
               Actualizar
             </button>
+
           </div>
 
           <div class="notice" style="margin-bottom:14px">
@@ -883,6 +1083,7 @@ th{
           </div>
 
           <div id="webOrders">Cargando pedidos…</div>
+
         </div>
 
       </section>
@@ -894,6 +1095,7 @@ th{
         <div class="two">
 
           <div class="card" id="withdrawRequestCard">
+
             <h2>Solicitar retiro</h2>
 
             <div id="withdrawFormWrap">
@@ -916,13 +1118,17 @@ th{
                 </label>
 
                 <button class="btn">Enviar solicitud</button>
+
                 <div id="withdrawMsg" class="msg"></div>
 
               </form>
 
             </div>
 
-            <p class="muted">Solo José puede solicitar retiros.</p>
+            <p class="muted">
+              Solo José puede solicitar retiros.
+            </p>
+
           </div>
 
           <div class="card">
@@ -931,10 +1137,13 @@ th{
           </div>
 
         </div>
+
       </section>
 
     </div>
+
   </main>
+
 </div>
 
 <script>
@@ -969,6 +1178,7 @@ const money=n=>new Intl.NumberFormat('es-AR',{
 }).format(Number(n||0));
 
 const today=()=>{
+
   const parts=new Intl.DateTimeFormat('en-CA',{
     timeZone:'America/Argentina/Buenos_Aires',
     year:'numeric',
@@ -981,14 +1191,18 @@ const today=()=>{
   return new Date(
     val('year')+'-'+val('month')+'-'+val('day')+'T00:00:00-03:00'
   ).toISOString();
+
 };
 
 function msg(id,s,ok=false){
+
   $(id).textContent=s;
   $(id).className='msg '+(ok?'ok':'error');
+
 }
 
 function esc(s){
+
   return String(s??'').replace(/[&<>"']/g,c=>({
     '&':'&amp;',
     '<':'&lt;',
@@ -996,12 +1210,15 @@ function esc(s){
     '"':'&quot;',
     "'":'&#39;'
   }[c]));
+
 }
 
 /* INICIO DE SESIÓN */
 
 async function login(e){
+
   e.preventDefault();
+
   msg('loginMsg','Ingresando…');
 
   try{
@@ -1024,9 +1241,12 @@ async function login(e){
     const data=await res.json();
 
     if(!res.ok||!data.session){
+
       throw Error(
-        data.error||data.message||'Usuario o contraseña incorrectos'
+        data.error||data.message||
+        'Usuario o contraseña incorrectos'
       );
+
     }
 
     await sb.auth.setSession({
@@ -1037,8 +1257,11 @@ async function login(e){
     await boot(data.profile);
 
   }catch(e){
+
     msg('loginMsg',e.message);
+
   }
+
 }
 
 async function boot(p){
@@ -1052,15 +1275,18 @@ async function boot(p){
   if(!user)throw Error('No se pudo validar la sesión');
 
   if(!p||!['propietario','vendedor'].includes(p.rol)){
+
     await sb.auth.signOut();
     throw Error('Esta cuenta no tiene acceso a ToysLab.');
+
   }
 
   $('loginScreen').classList.add('hidden');
   $('publicCatalog').classList.add('hidden');
   $('appScreen').classList.remove('hidden');
 
-  $('userPill').textContent=(p.nombre||p.username)+' · '+p.rol;
+  $('userPill').textContent=
+    (p.nombre||p.username)+' · '+p.rol;
 
   $('withdrawRequestCard').classList.toggle(
     'hidden',p.rol!=='propietario'
@@ -1070,12 +1296,13 @@ async function boot(p){
     'hidden',p.rol!=='propietario'
   );
 
-  $('dateLabel').textContent=new Date().toLocaleDateString('es-AR',{
-    weekday:'long',
-    day:'numeric',
-    month:'long',
-    year:'numeric'
-  });
+  $('dateLabel').textContent=
+    new Date().toLocaleDateString('es-AR',{
+      weekday:'long',
+      day:'numeric',
+      month:'long',
+      year:'numeric'
+    });
 
   if(p.debe_cambiar_password){
 
@@ -1088,7 +1315,9 @@ async function boot(p){
     $('appContent').classList.remove('hidden');
 
     await loadAll();
+
   }
+
 }
 
 $('loginForm').addEventListener('submit',login);
@@ -1098,11 +1327,15 @@ $('changeForm').addEventListener('submit',async e=>{
   e.preventDefault();
 
   if($('newPass').value!==$('newPass2').value){
+
     return msg('changeMsg','Las contraseñas no coinciden.');
+
   }
 
   if($('newPass').value.length<8){
+
     return msg('changeMsg','Usá al menos 8 caracteres.');
+
   }
 
   const {error}=await sb.auth.updateUser({
@@ -1116,11 +1349,13 @@ $('changeForm').addEventListener('submit',async e=>{
     .eq('id',user.id);
 
   if(up.error){
+
     return msg(
       'changeMsg',
       'La contraseña cambió, pero no se pudo actualizar el perfil: '
       +up.error.message
     );
+
   }
 
   profile.debe_cambiar_password=false;
@@ -1129,11 +1364,14 @@ $('changeForm').addEventListener('submit',async e=>{
   $('appContent').classList.remove('hidden');
 
   await loadAll();
+
 });
 
 $('logout').onclick=async()=>{
+
   await sb.auth.signOut();
   location.reload();
+
 };
 
 /* NAVEGACIÓN */
@@ -1145,11 +1383,15 @@ $('nav').addEventListener('click',e=>{
   if(!b)return;
 
   document.querySelectorAll('#nav button').forEach(x=>{
+
     x.classList.toggle('active',x===b);
+
   });
 
   document.querySelectorAll('#appContent>section').forEach(x=>{
+
     x.classList.add('hidden');
+
   });
 
   $('page-'+b.dataset.page).classList.remove('hidden');
@@ -1161,15 +1403,18 @@ $('nav').addEventListener('click',e=>{
     retiros:'Retiros',
     pedidos:'Pedidos web'
   }[b.dataset.page];
+
 });
 
 async function loadAll(){
+
   await loadStaff();
   await loadProducts();
   await loadDashboard();
   await loadSales();
   await loadWithdrawals();
   await loadWebOrders();
+
 }
 
 async function loadStaff(){
@@ -1181,10 +1426,13 @@ async function loadStaff(){
   if(error)throw error;
 
   staff=data||[];
+
 }
 
 function staffName(id){
+
   return staff.find(o=>o.id===id)?.nombre||'Sin asignar';
+
 }
 
 /* IMÁGENES DE PRODUCTOS */
@@ -1196,11 +1444,15 @@ async function prepareImage(file){
   const allowed=['image/jpeg','image/png','image/webp'];
 
   if(!allowed.includes(file.type)){
+
     throw Error('Elegí una imagen JPG, PNG o WEBP.');
+
   }
 
   if(file.size>5*1024*1024){
+
     throw Error('La imagen supera los 5 MB permitidos.');
+
   }
 
   const bitmap=await createImageBitmap(file);
@@ -1221,12 +1473,15 @@ async function prepareImage(file){
   bitmap.close();
 
   const blob=await new Promise(resolve=>{
+
     canvas.toBlob(resolve,'image/webp',.82);
+
   });
 
   if(!blob)throw Error('No se pudo preparar la imagen.');
 
   return new File([blob],'producto.webp',{type:'image/webp'});
+
 }
 
 function clearImagePreview(){
@@ -1234,13 +1489,17 @@ function clearImagePreview(){
   selectedProductImage=null;
 
   if(previewObjectUrl){
+
     URL.revokeObjectURL(previewObjectUrl);
     previewObjectUrl=null;
+
   }
 
   $('prodImage').value='';
+
   $('imagePreview').classList.add('hidden');
   $('imagePreviewImg').removeAttribute('src');
+
 }
 
 $('prodImage').addEventListener('change',()=>{
@@ -1248,18 +1507,26 @@ $('prodImage').addEventListener('change',()=>{
   const file=$('prodImage').files?.[0];
 
   if(!file){
+
     clearImagePreview();
     return;
+
   }
 
   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+
     clearImagePreview();
+
     return msg('prodMsg','Elegí una imagen JPG, PNG o WEBP.');
+
   }
 
   if(file.size>5*1024*1024){
+
     clearImagePreview();
+
     return msg('prodMsg','La imagen supera los 5 MB.');
+
   }
 
   if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);
@@ -1269,9 +1536,11 @@ $('prodImage').addEventListener('change',()=>{
   selectedProductImage=file;
 
   $('imagePreviewImg').src=previewObjectUrl;
+
   $('imagePreview').classList.remove('hidden');
 
   msg('prodMsg','Foto seleccionada.',true);
+
 });
 
 $('removeImage').onclick=clearImagePreview;
@@ -1296,6 +1565,7 @@ async function uploadProductImage(file){
   const {data}=sb.storage.from('productos').getPublicUrl(path);
 
   return data.publicUrl;
+
 }
 
 /* PRODUCTOS */
@@ -1332,17 +1602,25 @@ async function loadProducts(){
 
   calcSale();
   updateSaleProductPreview();
+
 }
 
 $('showProductForm').onclick=()=>{
+
   $('productFormBox').classList.toggle('hidden');
+
 };
 
 $('cancelProduct').onclick=()=>{
+
   $('productFormBox').classList.add('hidden');
+
   $('productForm').reset();
+
   clearImagePreview();
+
   msg('prodMsg','');
+
 };
 
 $('productForm').addEventListener('submit',async e=>{
@@ -1350,7 +1628,9 @@ $('productForm').addEventListener('submit',async e=>{
   e.preventDefault();
 
   if(profile.rol!=='propietario'){
+
     return msg('prodMsg','Solo José puede cargar productos.');
+
   }
 
   const saveButton=$('saveProductBtn');
@@ -1363,8 +1643,11 @@ $('productForm').addEventListener('submit',async e=>{
     let imageUrl=null;
 
     if(selectedProductImage){
+
       msg('prodMsg','Preparando y subiendo foto…');
+
       imageUrl=await uploadProductImage(selectedProductImage);
+
     }
 
     const row={
@@ -1397,7 +1680,9 @@ $('productForm').addEventListener('submit',async e=>{
 
     saveButton.disabled=false;
     saveButton.textContent='Guardar producto';
+
   }
+
 });
 
 /* VENTAS */
@@ -1412,8 +1697,8 @@ function updateSaleProductPreview(){
 
     box.classList.add('hidden');
     box.innerHTML='';
-
     return;
+
   }
 
   box.classList.remove('hidden');
@@ -1427,6 +1712,7 @@ function updateSaleProductPreview(){
       '<span>Precio: '+money(p.precio_venta)+'</span>'+
       '<span>Stock disponible: '+p.stock+'</span>'+
     '</div>';
+
 }
 
 function calcSale(){
@@ -1439,14 +1725,18 @@ function calcSale(){
 
   $('saleTotal').textContent=
     'Total: '+money(Math.max(0,(p?.precio_venta||0)*q-d));
+
 }
 
 $('saleProduct').onchange=()=>{
+
   calcSale();
   updateSaleProductPreview();
+
 };
 
 $('saleQty').oninput=calcSale;
+
 $('saleDiscount').oninput=calcSale;
 
 $('saleForm').addEventListener('submit',async e=>{
@@ -1456,12 +1746,15 @@ $('saleForm').addEventListener('submit',async e=>{
   const p=products.find(x=>x.id===$('saleProduct').value);
 
   const q=Number($('saleQty').value);
+
   const discount=Number($('saleDiscount').value||0);
 
   if(!p)return msg('saleMsg','Primero cargá productos.');
 
   if(!Number.isInteger(q)||q<1||q>p.stock){
+
     return msg('saleMsg','Cantidad inválida o stock insuficiente.');
+
   }
 
   const total=p.precio_venta*q-discount;
@@ -1471,7 +1764,9 @@ $('saleForm').addEventListener('submit',async e=>{
     :Number($('salePaid').value);
 
   if(discount>p.precio_venta*q||paid<0){
+
     return msg('saleMsg','Revisá descuento e importe cobrado.');
+
   }
 
   const submit=e.target.querySelector(
@@ -1515,7 +1810,9 @@ $('saleForm').addEventListener('submit',async e=>{
 
     submit.disabled=false;
     submit.textContent='Registrar venta';
+
   }
+
 });
 
 /* RESUMEN DE VENTAS */
@@ -1530,12 +1827,14 @@ async function loadDashboard(){
   if(error)throw error;
 
   const sales=vs||[];
+
   const totals={};
 
   for(const v of sales){
 
     totals[v.vendedor_id]=
       (totals[v.vendedor_id]||0)+Number(v.monto_cobrar||0);
+
   }
 
   $('kToday').textContent=money(
@@ -1564,6 +1863,7 @@ async function loadDashboard(){
       '</span><b>'+money(v.monto_cobrar)+'</b></div>'
     ).join('')
     :'Todavía no hay ventas hoy.';
+
 }
 
 async function loadSales(){
@@ -1582,6 +1882,7 @@ async function loadSales(){
       '</span><b>'+money(v.monto_cobrar)+'</b></div>'
     ).join('')
     :'Sin ventas registradas.';
+
 }
 
 /* RETIROS */
@@ -1591,24 +1892,32 @@ $('withdrawForm').addEventListener('submit',async e=>{
   e.preventDefault();
 
   if(profile.rol!=='propietario'){
+
     return msg('withdrawMsg','Solo José puede solicitar retiros.');
+
   }
 
   if(!user?.id){
+
     return msg('withdrawMsg','Volvé a iniciar sesión.');
+
   }
 
   const amount=Number($('withdrawAmount').value);
 
   if(!Number.isFinite(amount)||amount<=0){
+
     return msg('withdrawMsg','Ingresá un monto válido.');
+
   }
 
   const {error}=await sb.from('solicitudes_retiro').insert({
+
     socio_id:user.id,
     solicitado_por:user.id,
     monto:amount,
     motivo:$('withdrawReason').value.trim()||null
+
   });
 
   if(error)return msg('withdrawMsg',error.message);
@@ -1618,6 +1927,7 @@ $('withdrawForm').addEventListener('submit',async e=>{
   e.target.reset();
 
   await loadWithdrawals();
+
 });
 
 async function loadWithdrawals(){
@@ -1647,6 +1957,7 @@ async function loadWithdrawals(){
       '</div></div>'
     ).join('')
     :'No hay solicitudes.';
+
 }
 
 $('withdrawList').addEventListener('click',async e=>{
@@ -1658,17 +1969,20 @@ $('withdrawList').addEventListener('click',async e=>{
   const state=e.target.dataset.approve?'aprobado':'rechazado';
 
   const {error}=await sb.from('solicitudes_retiro')
+
     .update({
       estado:state,
       resuelto_por:user.id,
       fecha_resolucion:new Date().toISOString()
     })
+
     .eq('id',id)
     .eq('estado','pendiente');
 
   if(error)return alert(error.message);
 
   await loadWithdrawals();
+
 });
 
 /* CATÁLOGO PÚBLICO */
@@ -1688,6 +2002,7 @@ function setCatalogMessage(text,ok=false){
   $('catalogMessage').textContent=text;
 
   $('catalogMessage').className='msg '+(ok?'ok':'error');
+
 }
 
 function renderCart(){
@@ -1697,9 +2012,11 @@ function renderCart(){
   if(!entries.length){
 
     $('cartItems').innerHTML='Todavía no agregaste productos.';
+
     $('cartTotal').textContent=money(0);
 
     return;
+
   }
 
   let total=0;
@@ -1714,26 +2031,42 @@ function renderCart(){
 
     return `
       <div class="row">
+
         <div style="min-width:0">
+
           <b>${esc(p.nombre)}</b>
-          <div class="muted">${q} × ${money(p.precio_venta)}</div>
+
+          <div class="muted">
+            ${q} × ${money(p.precio_venta)}
+          </div>
+
         </div>
+
         <div class="actions">
-          <button class="btn light" data-cart-minus="${id}" type="button">−</button>
-          <button class="btn light" data-cart-plus="${id}" type="button">+</button>
+
+          <button class="btn light"
+            data-cart-minus="${id}" type="button">−</button>
+
+          <button class="btn light"
+            data-cart-plus="${id}" type="button">+</button>
+
         </div>
+
       </div>
     `;
 
   }).join('');
 
   $('cartTotal').textContent=money(total);
+
 }
 
 async function loadPublicCatalog(){
 
   $('loginScreen').classList.add('hidden');
+
   $('appScreen').classList.add('hidden');
+
   $('publicCatalog').classList.remove('hidden');
 
   const {data,error}=await sb.rpc('catalogo_publico');
@@ -1744,6 +2077,7 @@ async function loadPublicCatalog(){
       'No se pudo cargar el catálogo: '+error.message;
 
     return;
+
   }
 
   products=(Array.isArray(data)?data:[]).map(p=>({
@@ -1751,34 +2085,27 @@ async function loadPublicCatalog(){
     precio_venta:Number(p.precio)
   }));
 
-  const featured=products.find(p=>p.imagen_url);
-
-  $('heroImage').classList.toggle('hidden',!featured);
-  $('heroMonogram').classList.toggle('hidden',!!featured);
-
-  if(featured){
-    $('heroImage').src=featured.imagen_url;
-  }else{
-    $('heroImage').removeAttribute('src');
-  }
-
   for(const id of Object.keys(cart)){
 
     const p=products.find(x=>x.id===id);
 
     if(!p)delete cart[id];
+
     else cart[id]=Math.min(cart[id],p.stock);
+
   }
 
   $('catalogCount').textContent=products.length+' productos';
 
   $('catalogProducts').innerHTML=products.length
+
     ?products.map(p=>`
+
       <article class="catalog-item">
 
         ${p.imagen_url
           ?`<img src="${esc(p.imagen_url)}"
-                alt="${esc(p.nombre)}" loading="lazy">`
+            alt="${esc(p.nombre)}" loading="lazy">`
           :'<div class="image-placeholder">Sin foto</div>'
         }
 
@@ -1802,13 +2129,17 @@ async function loadPublicCatalog(){
               data-add-cart="${p.id}">Agregar</button>
 
           </div>
+
         </div>
 
       </article>
+
     `).join('')
+
     :'<div class="catalog-empty">No hay productos disponibles por el momento.</div>';
 
   renderCart();
+
 }
 
 $('catalogProducts').addEventListener('click',e=>{
@@ -1832,11 +2163,13 @@ $('catalogProducts').addEventListener('click',e=>{
   renderCart();
 
   setCatalogMessage('Producto agregado al pedido.',true);
+
 });
 
 $('cartItems').addEventListener('click',e=>{
 
   const plus=e.target.dataset.cartPlus;
+
   const minus=e.target.dataset.cartMinus;
 
   if(plus){
@@ -1844,6 +2177,7 @@ $('cartItems').addEventListener('click',e=>{
     const p=products.find(x=>x.id===plus);
 
     cart[plus]=Math.min(p.stock,(cart[plus]||0)+1);
+
   }
 
   if(minus){
@@ -1851,9 +2185,11 @@ $('cartItems').addEventListener('click',e=>{
     cart[minus]=(cart[minus]||0)-1;
 
     if(cart[minus]<=0)delete cart[minus];
+
   }
 
   renderCart();
+
 });
 
 /* RESERVAR PEDIDO */
@@ -1863,14 +2199,18 @@ $('checkoutForm').addEventListener('submit',async e=>{
   e.preventDefault();
 
   const items=Object.entries(cart)
+
     .filter(([id,q])=>q>0)
+
     .map(([producto_id,cantidad])=>({
       producto_id,
       cantidad
     }));
 
   if(!items.length){
+
     return setCatalogMessage('Agregá al menos un producto.');
+
   }
 
   const btn=e.target.querySelector(
@@ -1878,6 +2218,7 @@ $('checkoutForm').addEventListener('submit',async e=>{
   );
 
   btn.disabled=true;
+
   btn.textContent='Reservando pedido…';
 
   try{
@@ -1885,21 +2226,32 @@ $('checkoutForm').addEventListener('submit',async e=>{
     const notes=$('buyerNotes').value.trim();
 
     const {data,error}=await sb.rpc('crear_pedido_web',{
+
       p_cliente_nombre:$('buyerName').value.trim(),
+
       p_cliente_contacto:$('buyerContact').value.trim(),
+
       p_modalidad:'coordinar',
+
       p_direccion:null,
+
       p_notas:'Entrega o retiro a coordinar por WhatsApp'+
         (notes?' · '+notes:''),
+
       p_items:items
+
     });
 
     if(error)throw error;
 
     const link=whatsAppLink(
+
       '¡Hola, ToysLab! Reservé el pedido '+data.numero+
+
       ' por '+money(data.total)+
+
       '. Quisiera coordinar el pago y la entrega.'
+
     );
 
     cart={};
@@ -1909,6 +2261,7 @@ $('checkoutForm').addEventListener('submit',async e=>{
     $('orderSuccess').classList.remove('hidden');
 
     $('orderSuccess').innerHTML=`
+
       <h2>¡Pedido reservado!</h2>
 
       <p>Tu número es:</p>
@@ -1918,18 +2271,23 @@ $('checkoutForm').addEventListener('submit',async e=>{
       <p>Total: <b>${money(data.total)}</b></p>
 
       <p>
+
         El stock está reservado hasta
+
         ${new Date(data.reservado_hasta).toLocaleTimeString(
           'es-AR',{hour:'2-digit',minute:'2-digit'}
         )}.
+
         Guardá este número y escribinos para coordinar
         el pago y la entrega.
+
       </p>
 
       <a class="whatsapp-btn" href="${esc(link)}"
-         target="_blank" rel="noopener noreferrer">
+        target="_blank" rel="noopener noreferrer">
         Continuar por WhatsApp
       </a>
+
     `;
 
     setCatalogMessage('Pedido reservado correctamente.',true);
@@ -1949,8 +2307,11 @@ $('checkoutForm').addEventListener('submit',async e=>{
   }finally{
 
     btn.disabled=false;
+
     btn.textContent='Reservar pedido';
+
   }
+
 });
 
 /* CONSULTAR PEDIDO */
@@ -1960,10 +2321,13 @@ $('openOrderLookup').onclick=()=>{
   $('orderLookup').classList.remove('hidden');
 
   $('orderLookup').scrollIntoView({behavior:'smooth'});
+
 };
 
 $('closeOrderLookup').onclick=()=>{
+
   $('orderLookup').classList.add('hidden');
+
 };
 
 $('lookupForm').addEventListener('submit',async e=>{
@@ -1973,8 +2337,11 @@ $('lookupForm').addEventListener('submit',async e=>{
   $('lookupResult').textContent='Buscando…';
 
   const {data,error}=await sb.rpc('consultar_pedido_web',{
+
     p_numero:$('lookupNumber').value.trim(),
+
     p_contacto:$('lookupContact').value.trim()
+
   });
 
   if(error){
@@ -1982,41 +2349,61 @@ $('lookupForm').addEventListener('submit',async e=>{
     $('lookupResult').textContent=error.message;
 
     return;
+
   }
 
   const states={
+
     esperando_comprobante:'Esperando comprobante',
+
     comprobante_recibido:'Comprobante recibido',
+
     preparando:'Preparando',
+
     listo:'Listo para entregar',
+
     enviado:'Enviado',
+
     entregado:'Entregado',
+
     vencido:'Reserva vencida',
+
     cancelado:'Cancelado'
+
   };
 
   $('lookupResult').innerHTML=`
+
     <div class="card" style="margin-top:12px">
 
       <b>${esc(data.numero)}</b>
 
       <p>
+
         <span class="status-chip">
           ${esc(states[data.estado]||data.estado)}
         </span>
+
       </p>
 
       <p>Total: <b>${money(data.total)}</b></p>
 
       ${(data.items||[]).map(i=>`
+
         <div class="row">
+
           <span>${esc(i.nombre)} × ${i.cantidad}</span>
+
           <b>${money(i.subtotal)}</b>
+
         </div>
+
       `).join('')}
 
     </div>
+
   `;
+
 });
 
 /* ADMINISTRACIÓN DE PEDIDOS */
@@ -2031,97 +2418,142 @@ async function loadWebOrders(){
       'No se pudieron cargar los pedidos: '+error.message;
 
     return;
+
   }
 
   const orders=Array.isArray(data)?data:[];
 
   const labels={
+
     esperando_comprobante:'Esperando comprobante',
+
     comprobante_recibido:'Comprobante recibido',
+
     preparando:'Preparando',
+
     listo:'Listo',
+
     enviado:'Enviado',
+
     entregado:'Entregado'
+
   };
 
   $('webOrders').innerHTML=orders.length
+
     ?orders.map(o=>`
+
       <div class="card" style="margin:12px 0;padding:16px">
 
         <div class="sectiontitle">
 
           <div>
+
             <b>${esc(o.numero)} · ${esc(o.cliente_nombre)}</b>
 
             <div class="muted">
+
               ${new Date(o.created_at).toLocaleString('es-AR')}
+
               · ${esc(o.cliente_contacto)}
+
             </div>
+
           </div>
 
           <span class="status-chip">
+
             ${esc(labels[o.estado]||o.estado)}
+
           </span>
 
         </div>
 
         <div class="muted">
+
           ${o.modalidad==='envio'
             ?'Envío: '+esc(o.direccion||'')
             :'Entrega o retiro a coordinar'}
+
           ${o.notas?' · '+esc(o.notas):''}
+
         </div>
 
         ${(o.items||[]).map(i=>`
+
           <div class="row">
+
             <span>${esc(i.nombre)} × ${i.cantidad}</span>
+
             <b>${money(i.precio*i.cantidad)}</b>
+
           </div>
+
         `).join('')}
 
         <div class="row">
+
           <b>Total</b>
+
           <b>${money(o.total)}</b>
+
         </div>
 
         <div class="actions" style="margin-top:10px">
 
           ${o.estado==='esperando_comprobante'
-            ?`<button class="btn light" data-order-received="${o.id}">
-              Marcar comprobante recibido
-            </button>`:''}
+            ?`<button class="btn light"
+              data-order-received="${o.id}">
+                Marcar comprobante recibido
+              </button>`:''}
 
           ${o.estado==='comprobante_recibido'
-            ?`<button class="btn green" data-order-paid="${o.id}">
-              Confirmar pago y registrar venta
-            </button>`:''}
+            ?`<button class="btn green"
+              data-order-paid="${o.id}">
+                Confirmar pago y registrar venta
+              </button>`:''}
 
           ${o.estado==='preparando'
-            ?`<button class="btn light" data-order-state="listo"
-                data-order-id="${o.id}">Marcar listo</button>`:''}
+            ?`<button class="btn light"
+              data-order-state="listo"
+              data-order-id="${o.id}">Marcar listo</button>`:''}
 
           ${o.estado==='listo'
             ?`
+
               ${['envio','coordinar'].includes(o.modalidad)
-                ?`<button class="btn light" data-order-state="enviado"
-                    data-order-id="${o.id}">Marcar enviado</button>`:''}
-              <button class="btn light" data-order-state="entregado"
+
+                ?`<button class="btn light"
+                  data-order-state="enviado"
+                  data-order-id="${o.id}">Marcar enviado</button>`:''}
+
+              <button class="btn light"
+                data-order-state="entregado"
                 data-order-id="${o.id}">Entregado</button>
+
             `:''}
 
           ${o.estado==='enviado'
-            ?`<button class="btn light" data-order-state="entregado"
-                data-order-id="${o.id}">Entregado</button>`:''}
+            ?`<button class="btn light"
+              data-order-state="entregado"
+              data-order-id="${o.id}">Entregado</button>`:''}
 
           ${['esperando_comprobante','comprobante_recibido'].includes(o.estado)
-            ?`<button class="btn red" data-order-state="cancelado"
-                data-order-id="${o.id}">Cancelar y liberar stock</button>`:''}
+
+            ?`<button class="btn red"
+              data-order-state="cancelado"
+              data-order-id="${o.id}">
+                Cancelar y liberar stock
+              </button>`:''}
 
         </div>
 
       </div>
+
     `).join('')
+
     :'<p class="muted">No hay pedidos activos.</p>';
+
 }
 
 $('webOrders').addEventListener('click',async e=>{
@@ -2143,28 +2575,39 @@ $('webOrders').addEventListener('click',async e=>{
     if(b.dataset.orderReceived){
 
       r=await sb.rpc('marcar_comprobante_pedido',{
+
         p_pedido_id:id
+
       });
 
     }else if(b.dataset.orderPaid){
 
       r=await sb.rpc('confirmar_pago_pedido',{
+
         p_pedido_id:id
+
       });
 
     }else{
 
       r=await sb.rpc('actualizar_estado_pedido',{
+
         p_pedido_id:id,
+
         p_estado:b.dataset.orderState
+
       });
+
     }
 
     if(r.error)throw r.error;
 
     await loadWebOrders();
+
     await loadProducts();
+
     await loadDashboard();
+
     await loadSales();
 
   }catch(err){
@@ -2172,7 +2615,9 @@ $('webOrders').addEventListener('click',async e=>{
     alert(err.message||String(err));
 
     b.disabled=false;
+
   }
+
 });
 
 $('refreshOrders').onclick=loadWebOrders;
@@ -2182,7 +2627,9 @@ $('refreshOrders').onclick=loadWebOrders;
 if(isCatalog){
 
   loadPublicCatalog().catch(e=>{
+
     $('catalogProducts').textContent=e.message||String(e);
+
   });
 
 }else{
@@ -2200,8 +2647,11 @@ if(isCatalog){
       if(u){
 
         const {data:p}=await sb.from('perfiles')
+
           .select('nombre,username,rol,debe_cambiar_password')
+
           .eq('id',u.id)
+
           .single();
 
         if(p&&['propietario','vendedor'].includes(p.rol)){
@@ -2211,227 +2661,22 @@ if(isCatalog){
         }else{
 
           await sb.auth.signOut();
+
         }
+
       }
+
     }
 
   }catch(e){
 
     console.error(e);
+
   }
+
 }
 
 </script>
-<!-- Identidad oficial de ToysLab -->
-<style>
-  .toyrex-ready .brand-mark {
-    width: 64px;
-    height: 64px;
-    flex: 0 0 auto;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-  }
 
-  .toyrex-ready .brand-mark img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .toyrex-ready .loginbox .logo {
-    flex-direction: column;
-    text-align: center;
-    gap: 10px;
-  }
-
-  .toyrex-ready .loginbox .brand-mark {
-    width: 145px;
-    height: 145px;
-  }
-
-  .toyrex-ready .loginbox .logo-name {
-    display: none;
-  }
-
-  .toyrex-ready .hero-art #heroMonogram,
-  .toyrex-ready .hero-art #heroImage {
-    display: none !important;
-  }
-
-  .toyrex-ready .hero-art .toyrex-feature {
-    display: block;
-    width: min(100%, 330px);
-    max-height: 330px;
-    object-fit: contain;
-    border-radius: 0;
-    filter: drop-shadow(0 16px 22px #0008);
-  }
-
-  @media (max-width: 570px) {
-    .toyrex-ready .catalog-top .brand-mark {
-      width: 60px;
-      height: 60px;
-    }
-
-    .toyrex-ready .catalog-top .logo > div {
-      display: none;
-    }
-
-    .toyrex-ready .hero-art {
-      display: grid;
-      order: -1;
-      min-height: 0;
-    }
-
-    .toyrex-ready .hero-art .toyrex-feature {
-      width: min(68%, 210px);
-      max-height: 210px;
-    }
-  }
-</style>
-
-<script>
-(() => {
-  const logoURL = "https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyslab-toyrex-7d9f2e3ab8174c8e.webp";
-
-  const logo = new Image();
-
-  logo.onload = () => {
-    document.querySelectorAll(".brand-mark").forEach(mark => {
-      const image = logo.cloneNode();
-      image.alt = "";
-      mark.replaceChildren(image);
-      mark.closest(".logo")?.setAttribute("aria-label", "ToysLab");
-    });
-
-    const hero = document.querySelector(".hero-art");
-
-    if (hero) {
-      const mascot = logo.cloneNode();
-      mascot.className = "toyrex-feature";
-      mascot.alt = "Toyrex, la mascota oficial de ToysLab";
-      hero.removeAttribute("aria-hidden");
-      hero.appendChild(mascot);
-    }
-
-    const favicon = document.createElement("link");
-    favicon.rel = "icon";
-    favicon.type = "image/webp";
-    favicon.href = logoURL;
-    document.head.appendChild(favicon);
-
-    document.documentElement.classList.add("toyrex-ready");
-  };
-
-  logo.src = logoURL;
-})();
-<style>
-/* El logo original, sin el recuadro negro */
-.brand-mark img {
-  clip-path: polygon(
-    49.2% 0%, 51% 0%, 53.9% 1.2%,
-    59.1% 5.9%, 62.2% 5.8%, 65.6% 7%,
-    67.7% 8.9%, 69.2% 11.6%, 72.5% 12.2%,
-    75.5% 14.5%, 76.9% 17.1%, 77.5% 20.5%,
-    77.2% 24.9%, 76.1% 27.6%, 78.8% 28.2%,
-    80.3% 29.8%, 81% 32.2%, 80.9% 34.1%,
-    83% 35.5%, 84.5% 38.2%, 85% 42.9%,
-    88.9% 43.9%, 91.2% 47%, 94.6% 47.7%,
-    96.9% 50.5%, 97.2% 53.6%, 96.6% 55.2%,
-    97.6% 57.2%, 98% 60.7%, 96.1% 65.4%,
-    98.3% 68.2%, 98.8% 72.1%, 97.5% 76.2%,
-    95.1% 79.1%, 92.3% 81.3%, 87.6% 83.2%,
-    86.8% 87.4%, 83.6% 90.6%, 80.9% 91.6%,
-    78.1% 91.3%, 76% 93.3%, 73.1% 94.2%,
-    70.7% 94.1%, 68.1% 92.9%, 68.4% 96.4%,
-    67.7% 97.2%, 62.9% 94.1%, 60.8% 96.1%,
-    58% 97%, 54.8% 96.6%, 52.3% 95%,
-    49.2% 99.6%, 48% 100%, 45% 95.9%,
-    42.4% 97.6%, 38.5% 98%, 34.6% 96.5%,
-    33% 94.2%, 29.2% 97.6%, 28.3% 97.6%,
-    27.7% 96.8%, 27.9% 94.9%, 24.1% 95.2%,
-    21.2% 93.8%, 19.4% 91.4%, 19.2% 89%,
-    12.9% 90.9%, 12.5% 89.7%, 14.4% 85.9%,
-    8.4% 88.2%, 5.8% 87.5%, 4.4% 85.2%,
-    5.8% 70.2%, 3.4% 70.4%, 2% 69.8%,
-    0.7% 68.1%, 0.5% 66.2%, 1.6% 59.5%,
-    2.6% 58.1%, 4.9% 56.9%, 4.2% 53.3%,
-    5.1% 50.8%, 7.8% 48.1%, 12.2% 46.8%,
-    12% 44.6%, 4.5% 41.2%, 4% 40.4%,
-    4.2% 39.2%, 12.4% 35%, 13.7% 27.1%,
-    14.4% 26%, 16.1% 26.3%, 22.6% 31.5%,
-    23.6% 28.2%, 27.7% 24.8%, 24.9% 20%,
-    24.9% 17.8%, 25.8% 16%, 29.2% 13.9%,
-    34.1% 13.1%, 34.1% 8.9%, 34.9% 6.5%,
-    36.6% 4.5%, 40.1% 4%, 44.8% 5.5%,
-    46.6% 1.8%
-  );
-}
-
-/* Logo principal */
-.toyrex-ready .catalog-top .brand-mark {
-  width: 80px;
-  height: 80px;
-}
-
-.toyrex-ready .catalog-top .logo-name {
-  display: none;
-}
-
-/* Eliminar el logo repetido de la portada */
-.hero-art #heroMonogram,
-.hero-art #heroImage,
-.hero-art .toyrex-feature {
-  display: none !important;
-}
-
-/* Toyrex, mascota independiente */
-.hero-art .toyrex-mascot {
-  display: block;
-  width: 100%;
-  height: 350px;
-  max-height: none;
-  object-fit: contain;
-  background: transparent;
-  border-radius: 0;
-  filter: drop-shadow(0 16px 20px rgba(0,0,0,.45));
-}
-
-/* Adaptación para celulares */
-@media (max-width: 570px) {
-  .toyrex-ready .catalog-top .brand-mark {
-    width: 64px;
-    height: 64px;
-  }
-
-  .hero-art {
-    display: grid !important;
-    order: -1;
-    min-height: 0;
-  }
-
-  .hero-art .toyrex-mascot {
-    height: 220px;
-  }
-}
-</style>
-
-<script>
-(() => {
-  const hero = document.querySelector(".hero-art");
-
-  if (!hero || hero.querySelector(".toyrex-mascot")) return;
-
-  const mascot = new Image();
-
-  mascot.className = "toyrex-mascot";
-  mascot.alt = "Toyrex, mascota oficial de ToysLab";
-  mascot.src = "https://edezufkqxarkniobqebj.supabase.co/storage/v1/object/public/productos/marca/toyrex-mascota-93d85abe614c4f9c.png";
-
-  hero.removeAttribute("aria-hidden");
-  hero.appendChild(mascot);
-})();
-</script></body>
+</body>
 </html>
